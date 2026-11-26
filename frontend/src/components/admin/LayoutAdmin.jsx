@@ -1,12 +1,16 @@
-
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
-    LayoutDashboard,
-    CalendarDays,
+    Home,
+    CalendarCheck,
+    LayoutGrid,
+    Tag,
+    BarChart3,
     Users,
+    Settings,
     LogOut,
-    ShieldCheck,
-    ChevronRight
+    Building2,
+    ChevronDown,
+    UserRound
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import './LayoutAdmin.css';
@@ -17,25 +21,46 @@ const ADMIN = 'ADMIN_COMPLEJO';
 const OPCIONES = [
     {
         nombre: 'Inicio',
-        descripcion: 'Resumen general',
-        Icono: LayoutDashboard,
+        Icono: Home,
         ruta: '/admin',
         roles: [ENCARGADO, ADMIN],
         fin: true
     },
     {
-        nombre: 'Horarios',
-        descripcion: 'Disponibilidad de canchas',
-        Icono: CalendarDays,
+        nombre: 'Reservas',
+        Icono: CalendarCheck,
+        ruta: '/admin/reservas',
+        roles: [ENCARGADO, ADMIN]
+    },
+    {
+        nombre: 'Canchas',
+        Icono: LayoutGrid,
+        ruta: '/admin/canchas',
+        roles: [ENCARGADO, ADMIN]
+    },
+    {
+        nombre: 'Horarios y precios',
+        Icono: Tag,
         ruta: '/admin/horarios',
         roles: [ENCARGADO, ADMIN]
     },
     {
-        nombre: 'Gerentes',
-        descripcion: 'Personal del complejo',
+        nombre: 'Estadísticas',
+        Icono: BarChart3,
+        ruta: '/admin/estadisticas',
+        roles: [ENCARGADO, ADMIN]
+    },
+    {
+        nombre: 'Encargados',
         Icono: Users,
         ruta: '/admin/empleados',
         roles: [ADMIN]
+    },
+    {
+        nombre: 'Configuración',
+        Icono: Settings,
+        ruta: '/admin/configuracion',
+        roles: [ENCARGADO, ADMIN]
     }
 ];
 
@@ -44,7 +69,7 @@ const ETIQUETA_ROL = {
     [ADMIN]: 'Administrador'
 };
 
-function LayoutAdmin({ titulo, subtitulo, children }) {
+function LayoutAdmin({ titulo, subtitulo, IconoTitulo, accionDerecha, children }) {
     const { usuario, cerrarSesion } = useAuth();
     const navigate = useNavigate();
 
@@ -60,19 +85,23 @@ function LayoutAdmin({ titulo, subtitulo, children }) {
     return (
         <div className="panel-admin">
             <aside className="panel-admin__sidebar">
-                <div className="panel-admin__marca">
+                <div className="panel-admin__logo">
                     <img src="/images/logo-picado.png" alt="Picado" />
-                    <span>ADMINISTRACIÓN</span>
                 </div>
 
-                <div className="panel-admin__separador" />
-
-                <div className="panel-admin__menu-titulo">
-                    MENÚ PRINCIPAL
+                <div className="panel-admin__complejo-card">
+                    <div className="panel-admin__complejo-icono">
+                        <Building2 size={18} />
+                    </div>
+                    <div className="panel-admin__complejo-texto">
+                        <strong>{usuario?.complejo_nombre || 'Complejo Deportivo'}</strong>
+                        <span>{usuario?.complejo_sede || 'Norte'}</span>
+                    </div>
+                    <ChevronDown size={16} className="panel-admin__complejo-flecha" />
                 </div>
 
                 <nav className="panel-admin__nav">
-                    {opciones.map(({ nombre, descripcion, Icono, ruta, fin }) => (
+                    {opciones.map(({ nombre, Icono, ruta, fin }) => (
                         <NavLink
                             key={ruta}
                             to={ruta}
@@ -81,35 +110,16 @@ function LayoutAdmin({ titulo, subtitulo, children }) {
                                 `panel-admin__link ${isActive ? 'activo' : ''}`
                             }
                         >
-                            <span className="panel-admin__link-icono">
-                                <Icono size={20} />
-                            </span>
-
-                            <span className="panel-admin__link-texto">
-                                <strong>{nombre}</strong>
-                                <small>{descripcion}</small>
-                            </span>
-
-                            <ChevronRight
-                                className="panel-admin__link-flecha"
-                                size={17}
-                            />
+                            <Icono size={19} className="panel-admin__link-icono" />
+                            <span>{nombre}</span>
                         </NavLink>
                     ))}
                 </nav>
 
                 <div className="panel-admin__sidebar-footer">
-                    <div className="panel-admin__usuario">
-                        <div className="panel-admin__avatar">
-                            {usuario?.nombre?.charAt(0)?.toUpperCase() || 'U'}
-                        </div>
-
-                        <div className="panel-admin__usuario-info">
-                            <strong>
-                                {usuario?.nombre} {usuario?.apellido}
-                            </strong>
-                            <span>{ETIQUETA_ROL[usuario?.rol] || 'Usuario'}</span>
-                        </div>
+                    <div className="panel-admin__usuario-pill">
+                        <UserRound size={17} />
+                        <span>{ETIQUETA_ROL[usuario?.rol] || 'Administrador'}</span>
                     </div>
 
                     <button
@@ -117,40 +127,44 @@ function LayoutAdmin({ titulo, subtitulo, children }) {
                         className="panel-admin__salir"
                         onClick={salir}
                     >
-                        <LogOut size={19} />
+                        <LogOut size={17} />
                         <span>Cerrar sesión</span>
                     </button>
                 </div>
             </aside>
 
             <main className="panel-admin__principal">
-                <header className="panel-admin__encabezado">
-                    <div>
-                        <span className="panel-admin__sobre-titulo">
-                            PANEL DE GESTIÓN
-                        </span>
-                        <h1>{titulo}</h1>
-                        {subtitulo && <p>{subtitulo}</p>}
-                    </div>
+                <div className="panel-admin__fondo" aria-hidden="true" />
 
-                    <div className="panel-admin__estado">
-                        <span className="panel-admin__estado-punto" />
-                        <span>Panel administrativo</span>
-                    </div>
-                </header>
+                <div className="panel-admin__contenedor">
+                    <header className="panel-admin__encabezado">
+                        <div className="panel-admin__titulo-grupo">
+                            {IconoTitulo && (
+                                <div className="panel-admin__titulo-icono">
+                                    <IconoTitulo size={32} strokeWidth={1.8} />
+                                </div>
+                            )}
+                            <div>
+                                <h1>{titulo}</h1>
+                                {subtitulo && <p>{subtitulo}</p>}
+                            </div>
+                        </div>
 
-                <div className="panel-admin__contenido">
-                    {children}
+                        {accionDerecha && (
+                            <div className="panel-admin__encabezado-accion">
+                                {accionDerecha}
+                            </div>
+                        )}
+                    </header>
+
+                    <div className="panel-admin__contenido">
+                        {children}
+                    </div>
                 </div>
-
-                <footer className="panel-admin__footer">
-                    <span>Picado</span>
-                    <span>Panel de administración de complejos</span>
-                </footer>
             </main>
 
             <nav className="panel-admin__mobile-nav">
-                {opciones.map(({ nombre, Icono, ruta, fin }) => (
+                {opciones.slice(0, 5).map(({ nombre, Icono, ruta, fin }) => (
                     <NavLink
                         key={ruta}
                         to={ruta}
@@ -159,19 +173,10 @@ function LayoutAdmin({ titulo, subtitulo, children }) {
                             `panel-admin__mobile-link ${isActive ? 'activo' : ''}`
                         }
                     >
-                        <Icono size={21} />
+                        <Icono size={20} />
                         <span>{nombre}</span>
                     </NavLink>
                 ))}
-
-                <button
-                    type="button"
-                    className="panel-admin__mobile-link"
-                    onClick={salir}
-                >
-                    <LogOut size={21} />
-                    <span>Salir</span>
-                </button>
             </nav>
         </div>
     );
