@@ -3,7 +3,7 @@ import { CalendarDays, Clock, Trash2, RefreshCw } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import LayoutAdmin from '../../components/admin/LayoutAdmin';
 import { listarCanchasDelComplejo } from '../../services/cancha.service';
-import { listarHorarios, darDeBajaHorario } from '../../services/horario.service';
+import { listarHorarios, darDeBajaHorario } from '../../services/horarioservice';
 import './GestionHorarios.css';
 
 const DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
