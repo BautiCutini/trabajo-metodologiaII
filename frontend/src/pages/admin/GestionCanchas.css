@@ -1,0 +1,166 @@
+.canchas-btn-refresh {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: 12px;
+    background: rgba(12, 31, 22, 0.85);
+    border: 1px solid rgba(185, 231, 105, 0.25);
+    color: #B9E769;
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.canchas-btn-refresh:hover {
+    background: rgba(185, 231, 105, 0.14);
+}
+
+.girando {
+    animation: girar 0.9s linear infinite;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.canchas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.cancha-admin-card {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    border-radius: 18px;
+    background: rgba(12, 31, 22, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(185, 231, 105, 0.2);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+    transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.cancha-admin-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(185, 231, 105, 0.45);
+}
+
+.cancha-admin-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.cancha-admin-card__icono {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(185, 231, 105, 0.14);
+    color: #B9E769;
+}
+
+.cancha-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.cancha-badge--activa {
+    background: rgba(185, 231, 105, 0.16);
+    border: 1px solid rgba(185, 231, 105, 0.35);
+    color: #B9E769;
+}
+
+.cancha-badge--inactiva {
+    background: rgba(255, 255, 255, 0.08);
+    color: #b8c4bd;
+}
+
+.cancha-admin-card h3 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.cancha-admin-card__specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.cancha-admin-card__specs span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #d7e3dc;
+    font-size: 12px;
+}
+
+.cancha-admin-card__desc {
+    margin-top: 14px;
+    color: #b8c8be;
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.cancha-admin-card__footer {
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid rgba(185, 231, 105, 0.12);
+}
+
+.cancha-admin-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #B9E769;
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.cancha-admin-card__link:hover {
+    text-decoration: underline;
+}
+
+.canchas-vacio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 60px 24px;
+    border-radius: 18px;
+    background: rgba(12, 31, 22, 0.82);
+    border: 1px solid rgba(185, 231, 105, 0.18);
+    color: #9bb0a3;
+    text-align: center;
+}
+
+.canchas-vacio strong {
+    color: #ffffff;
+    font-size: 17px;
+}
+
+.canchas-alerta {
+    margin-bottom: 18px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: rgba(220, 69, 69, 0.18);
+    border: 1px solid rgba(240, 106, 106, 0.4);
+    color: #ffb3b3;
+}

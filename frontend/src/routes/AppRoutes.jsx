@@ -9,6 +9,8 @@ import Mapa from '../pages/jugador/Mapa';
 import Reservas from '../pages/jugador/Reservas';
 import Dashboard from '../pages/admin/Dashboard';
 import GestionHorarios from '../pages/admin/GestionHorarios';
+import GestionCanchas from '../pages/admin/GestionCanchas';
+import GestionReservas from '../pages/admin/GestionReservas';
 import GestionEmpleados from '../pages/admin/GestionEmpleados';
 import Estadisticas from '../pages/admin/Estadisticas';
 import LayoutPanel from '../components/panel/LayoutPanel';
@@ -48,10 +50,16 @@ function AppRoutes() {
                 <Route path="/reservar" element={<Reservas />} />
             </Route>
 
-            {/* Panel del complejo: encargado y administrador del complejo */}
+            {/* Rutas compartidas entre Encargado (gerente) y Admin de Complejo */}
             <Route element={<RutaProtegida roles={['ENCARGADO', 'ADMIN_COMPLEJO']} />}>
                 <Route path="/admin" element={<Dashboard />} />
+                <Route path="/admin/reservas" element={<GestionReservas />} />
+                <Route path="/admin/canchas" element={<GestionCanchas />} />
                 <Route path="/admin/horarios" element={<GestionHorarios />} />
+            </Route>
+
+            {/* Rutas EXCLUSIVAS del Administrador de Complejo */}
+            <Route element={<RutaProtegida roles={['ADMIN_COMPLEJO']} />}>
                 <Route path="/admin/estadisticas" element={<Estadisticas />} />
                 <Route path="/admin/empleados" element={<GestionEmpleados />} />
             </Route>

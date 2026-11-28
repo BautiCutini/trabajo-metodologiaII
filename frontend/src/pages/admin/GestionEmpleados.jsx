@@ -20,6 +20,7 @@ function GestionEmpleados() {
     const [cargando, setCargando] = useState(true);
     const [busqueda, setBusqueda] = useState('');
     const [error, setError] = useState('');
+    const [errorModal, setErrorModal] = useState('');
     const [modalAbierto, setModalAbierto] = useState(false);
     const [guardando, setGuardando] = useState(false);
 
@@ -27,6 +28,7 @@ function GestionEmpleados() {
         nombre: '',
         apellido: '',
         email: '',
+        telefono: '',
         password: ''
     });
 
@@ -62,7 +64,7 @@ function GestionEmpleados() {
 
     const totales = useMemo(() => {
         const total = encargados.length;
-        const activos = encargados.filter((e) => e.activo !== false).length;
+        const activos = encargados.filter((e) => (e.estado ?? 'ACTIVO') === 'ACTIVO').length;
         return {
             total,
             activos,
@@ -70,8 +72,13 @@ function GestionEmpleados() {
         };
     }, [encargados]);
 
+    function abrirModal() {
+        setErrorModal('');
+        setModalAbierto(true);
+    }
+
     async function manejarToggleEstado(encargado) {
-        const estaActivo = encargado.activo !== false;
+        const estaActivo = (encargado.estado ?? 'ACTIVO') === 'ACTIVO';
 
         if (estaActivo) {
             const confirmar = window.confirm(
@@ -83,17 +90,16 @@ function GestionEmpleados() {
                 await darDeBajaEmpleado(encargado.id);
                 setEncargados((prev) =>
                     prev.map((item) =>
-                        item.id === encargado.id ? { ...item, activo: false } : item
+                        item.id === encargado.id ? { ...item, estado: 'INACTIVO' } : item
                     )
                 );
             } catch (err) {
                 setError(err.message || 'No se pudo cambiar el estado del encargado.');
             }
         } else {
-            // Actualización optimista si el backend usa reactivación
             setEncargados((prev) =>
                 prev.map((item) =>
-                    item.id === encargado.id ? { ...item, activo: true } : item
+                    item.id === encargado.id ? { ...item, estado: 'ACTIVO' } : item
                 )
             );
         }
@@ -102,15 +108,27 @@ function GestionEmpleados() {
     async function manejarCrear(e) {
         e.preventDefault();
         setGuardando(true);
-        setError('');
+        setErrorModal('');
         try {
-            const creado = await crearEmpleado(formulario);
-            const nuevo = creado?.data ?? creado;
-            setEncargados((prev) => [nuevo, ...prev]);
-            setFormulario({ nombre: '', apellido: '', email: '', password: '' });
+            const payload = {
+                nombre: formulario.nombre.trim(),
+                apellido: formulario.apellido.trim(),
+                email: formulario.email.trim(),
+                password: formulario.password,
+                ...(formulario.telefono.trim() ? { telefono: formulario.telefono.trim() } : {})
+            };
+
+            const creado = await crearEmpleado(payload);
+            const nuevo = creado?.data ?? creado?.usuario ?? creado;
+            if (nuevo && nuevo.id) {
+                setEncargados((prev) => [nuevo, ...prev]);
+            } else {
+                await cargarEncargados();
+            }
+            setFormulario({ nombre: '', apellido: '', email: '', telefono: '', password: '' });
             setModalAbierto(false);
         } catch (err) {
-            setError(err.message || 'No se pudo agregar el encargado.');
+            setErrorModal(err.message || 'No se pudo agregar el encargado. Revisá los datos.');
         } finally {
             setGuardando(false);
         }
@@ -122,7 +140,6 @@ function GestionEmpleados() {
             subtitulo="Gestioná los encargados de tu complejo y controlá sus permisos de acceso."
             IconoTitulo={Users}
         >
-            {/* FILA DE KPIS + BOTÓN AGREGAR */}
             <section className="encargados-resumen">
                 <div className="encargados-kpi-card">
                     <div className="encargados-kpi-icono">
@@ -157,7 +174,7 @@ function GestionEmpleados() {
                 <button
                     type="button"
                     className="encargados-btn-agregar"
-                    onClick={() => setModalAbierto(true)}
+                    onClick={abrirModal}
                 >
                     <Plus size={19} strokeWidth={2.5} />
                     <span>Agregar encargado</span>
@@ -170,7 +187,6 @@ function GestionEmpleados() {
                 </div>
             )}
 
-            {/* CONTENEDOR DE TABLA */}
             <section className="encargados-panel">
                 <div className="encargados-panel__top">
                     <h2>Listado de encargados</h2>
@@ -211,7 +227,7 @@ function GestionEmpleados() {
                                 </tr>
                             ) : (
                                 encargadosFiltrados.map((encargado) => {
-                                    const activo = encargado.activo !== false;
+                                    const activo = (encargado.estado ?? 'ACTIVO') === 'ACTIVO';
                                     return (
                                         <tr key={encargado.id}>
                                             <td>
@@ -270,7 +286,6 @@ function GestionEmpleados() {
                 </div>
             </section>
 
-            {/* MODAL AGREGAR ENCARGADO */}
             {modalAbierto && (
                 <div className="encargados-modal-overlay" onClick={() => setModalAbierto(false)}>
                     <div
@@ -287,6 +302,12 @@ function GestionEmpleados() {
                                 <X size={19} />
                             </button>
                         </div>
+
+                        {errorModal && (
+                            <div className="encargados-alerta" role="alert">
+                                {errorModal}
+                            </div>
+                        )}
 
                         <form onSubmit={manejarCrear} className="encargados-modal__form">
                             <div className="encargados-modal__grid">
@@ -331,6 +352,18 @@ function GestionEmpleados() {
                             </label>
 
                             <label>
+                                <span>Teléfono</span>
+                                <input
+                                    type="tel"
+                                    value={formulario.telefono}
+                                    onChange={(e) =>
+                                        setFormulario({ ...formulario, telefono: e.target.value })
+                                    }
+                                    placeholder="Ej: 2914000000"
+                                />
+                            </label>
+
+                            <label>
                                 <span>Contraseña inicial</span>
                                 <input
                                     type="password"
@@ -354,7 +387,7 @@ function GestionEmpleados() {
                                 </button>
                                 <button
                                     type="submit"
-                                    className="encargados-btn-agregar"
+                                    className="encargados-btn-agregar encargados-btn-agregar--modal"
                                     disabled={guardando}
                                 >
                                     {guardando ? 'Guardando...' : 'Crear encargado'}

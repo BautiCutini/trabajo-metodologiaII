@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
     BarChart3,
@@ -11,37 +11,189 @@ import {
     Star,
     ChevronDown
 } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 import LayoutAdmin from '../../components/admin/LayoutAdmin';
+import { listarReservas } from '../../services/reserva.service';
+import { listarCanchasDelComplejo } from '../../services/cancha.service';
+import { listarEmpleados } from '../../services/empleadoservice';
 import './Estadisticas.css';
 
-const INGRESOS_SEMANA = [
-    { semana: 'Sem 1', valor: 350000, porcentaje: 58 },
-    { semana: 'Sem 2', valor: 430000, porcentaje: 72 },
-    { semana: 'Sem 3', valor: 515000, porcentaje: 86 },
-    { semana: 'Sem 4', valor: 420000, porcentaje: 70 }
-];
+function formatearMoneda(monto) {
+    return `$ ${Math.round(monto).toLocaleString('es-AR')}`;
+}
 
-const FRANJAS = [
-    { rango: '08:00 - 12:00', porcentaje: 12 },
-    { rango: '12:00 - 16:00', porcentaje: 18 },
-    { rango: '16:00 - 20:00', porcentaje: 42 },
-    { rango: '20:00 - 00:00', porcentaje: 28 }
-];
+function obtenerFechaReserva(r) {
+    return r.fecha_turno || r.fecha || r.createdAt || null;
+}
+
+function obtenerMontoReserva(r) {
+    const bruto =
+        r.precio_total ??
+        r.monto ??
+        r.pago?.monto ??
+        r.Pago?.monto ??
+        r.horario?.precio ??
+        r.Horario?.precio ??
+        r.cancha?.precio_hora ??
+        r.Cancha?.precio_hora ??
+        0;
+    const num = Number(bruto);
+    return Number.isFinite(num) ? num : 0;
+}
 
 function Estadisticas() {
-    const [periodo, setPeriodo] = useState('Últimos 30 días');
+    const { usuario } = useAuth();
+    const [dias, setDias] = useState(30);
+    const [reservas, setReservas] = useState([]);
+    const [canchas, setCanchas] = useState([]);
+    const [empleados, setEmpleados] = useState([]);
+    const [cargando, setCargando] = useState(true);
+
+    const cargarTodo = useCallback(async () => {
+        setCargando(true);
+        try {
+            const [resReservas, resCanchas, resEmpleados] = await Promise.all([
+                listarReservas({ limit: 500 }),
+                usuario?.complejo_id ? listarCanchasDelComplejo(usuario.complejo_id) : Promise.resolve([]),
+                listarEmpleados({ limit: 100 })
+            ]);
+
+            setReservas(Array.isArray(resReservas) ? resReservas : (resReservas?.data ?? []));
+            setCanchas(Array.isArray(resCanchas) ? resCanchas : []);
+            setEmpleados(Array.isArray(resEmpleados) ? resEmpleados : (resEmpleados?.data ?? []));
+        } catch (err) {
+            console.error('Error cargando estadísticas:', err);
+        } finally {
+            setCargando(false);
+        }
+    }, [usuario?.complejo_id]);
+
+    useEffect(() => {
+        cargarTodo();
+    }, [cargarTodo]);
+
+    const metricas = useMemo(() => {
+        const hoy = new Date();
+        const limite = new Date();
+        limite.setDate(hoy.getDate() - dias);
+
+        const activas = reservas.filter((r) => {
+            const estado = (r.estado ?? '').toUpperCase();
+            if (estado === 'CANCELADA') return false;
+            const fechaStr = obtenerFechaReserva(r);
+            if (!fechaStr) return true;
+            // Incluimos reservas dentro de los últimos N días (y futuras cercanas si hay seeders futuros)
+            return new Date(fechaStr) >= limite;
+        });
+
+        const totalReservas = activas.length;
+        const ingresosTotales = activas.reduce((acc, r) => acc + obtenerMontoReserva(r), 0);
+
+        const clientesUnicos = new Set(
+            activas.map((r) => r.usuario_id || r.email_contacto || r.nombre_contacto || r.id)
+        ).size;
+
+        const capacidadTotal = Math.max(1, (canchas.length || 1) * dias * 12);
+        const ocupacionPct = Math.min(100, Math.round((totalReservas / capacidadTotal) * 100));
+
+        // Franjas horarias
+        const conteoFranjas = {
+            '08:00 - 12:00': 0,
+            '12:00 - 16:00': 0,
+            '16:00 - 20:00': 0,
+            '20:00 - 00:00': 0
+        };
+
+        activas.forEach((r) => {
+            const hora = parseInt(String(r.hora_inicio ?? '18').slice(0, 2), 10);
+            if (hora >= 8 && hora < 12) conteoFranjas['08:00 - 12:00'] += 1;
+            else if (hora >= 12 && hora < 16) conteoFranjas['12:00 - 16:00'] += 1;
+            else if (hora >= 16 && hora < 20) conteoFranjas['16:00 - 20:00'] += 1;
+            else conteoFranjas['20:00 - 00:00'] += 1;
+        });
+
+        const franjas = Object.entries(conteoFranjas).map(([rango, cant]) => ({
+            rango,
+            cantidad: cant,
+            porcentaje: totalReservas > 0 ? Math.round((cant / totalReservas) * 100) : 0
+        }));
+
+        const franjaPico = [...franjas].sort((a, b) => b.porcentaje - a.porcentaje)[0];
+
+        // Cancha más utilizada
+        const conteoCancha = {};
+        activas.forEach((r) => {
+            const nombre = r.cancha?.nombre || r.Cancha?.nombre || `Cancha ${r.cancha_id}`;
+            conteoCancha[nombre] = (conteoCancha[nombre] || 0) + 1;
+        });
+        const topCanchaEntry = Object.entries(conteoCancha).sort((a, b) => b[1] - a[1])[0];
+        const topCancha = topCanchaEntry
+            ? `${topCanchaEntry[0]} (${topCanchaEntry[1]} reservas)`
+            : 'Sin datos aún';
+
+        // Agrupar en 4 semanas (cantidad de reservas e ingresos)
+        const semanasIngresos = [0, 0, 0, 0];
+        const semanasCantidad = [0, 0, 0, 0];
+        activas.forEach((r) => {
+            const fechaStr = obtenerFechaReserva(r);
+            if (!fechaStr) return;
+            const diffDias = Math.max(0, Math.floor((hoy - new Date(fechaStr)) / (1000 * 60 * 60 * 24)));
+            const idx = Math.min(3, Math.max(0, 3 - Math.floor(diffDias / 7)));
+            semanasIngresos[idx] += obtenerMontoReserva(r);
+            semanasCantidad[idx] += 1;
+        });
+
+        const maxSem = Math.max(1, ...semanasIngresos);
+        const ingresosSemana = semanasIngresos.map((valor, i) => ({
+            semana: `Sem ${i + 1}`,
+            valor,
+            porcentaje: Math.round((valor / maxSem) * 90)
+        }));
+
+        // Puntos SVG dinámicos para evolución
+        const maxCant = Math.max(1, ...semanasCantidad);
+        const coordsX = [40, 190, 340, 490];
+        const puntosSvg = semanasCantidad.map((cant, i) => {
+            const y = 155 - Math.round((cant / maxCant) * 120);
+            return [coordsX[i], y];
+        });
+        const polylinePoints = puntosSvg.map(([x, y]) => `${x},${y}`).join(' ');
+        const areaPath = `M ${puntosSvg[0][0]} ${puntosSvg[0][1]} ${puntosSvg
+            .slice(1)
+            .map(([x, y]) => `L ${x} ${y}`)
+            .join(' ')} L ${puntosSvg[3][0]} 165 L ${puntosSvg[0][0]} 165 Z`;
+
+        const empActivos = empleados.filter((e) => (e.estado ?? 'ACTIVO') === 'ACTIVO').length;
+
+        return {
+            totalReservas,
+            ingresosTotales,
+            clientesUnicos,
+            ocupacionPct,
+            franjas,
+            franjaPico,
+            topCancha,
+            ingresosSemana,
+            puntosSvg,
+            polylinePoints,
+            areaPath,
+            empTotal: empleados.length,
+            empActivos,
+            empInactivos: empleados.length - empActivos
+        };
+    }, [reservas, canchas, empleados, dias]);
 
     const selectorPeriodo = (
         <div className="estadisticas-periodo">
             <CalendarCheck size={17} />
             <select
-                value={periodo}
-                onChange={(e) => setPeriodo(e.target.value)}
+                value={dias}
+                onChange={(e) => setDias(Number(e.target.value))}
                 aria-label="Seleccionar período"
             >
-                <option value="Últimos 7 días">Últimos 7 días</option>
-                <option value="Últimos 30 días">Últimos 30 días</option>
-                <option value="Últimos 90 días">Últimos 90 días</option>
+                <option value={7}>Últimos 7 días</option>
+                <option value={30}>Últimos 30 días</option>
+                <option value={90}>Últimos 90 días</option>
             </select>
             <ChevronDown size={16} />
         </div>
@@ -50,19 +202,18 @@ function Estadisticas() {
     return (
         <LayoutAdmin
             titulo="Estadísticas"
-            subtitulo="Analizá el rendimiento de tu complejo, reservas e ingresos."
+            subtitulo={cargando ? 'Calculando métricas del complejo...' : 'Analizá el rendimiento de tu complejo, reservas e ingresos.'}
             IconoTitulo={BarChart3}
             accionDerecha={selectorPeriodo}
         >
-            {/* FILA 1: 4 TARJETAS KPI */}
             <section className="stats-kpis">
                 <article className="stats-card stats-kpi">
                     <div className="stats-kpi__header">
                         <CalendarCheck size={18} />
                         <span>Reservas totales</span>
                     </div>
-                    <strong>128</strong>
-                    <small className="stats-delta">↑ +18% vs. período anterior</small>
+                    <strong>{metricas.totalReservas}</strong>
+                    <small className="stats-delta">Últimos {dias} días</small>
                     <CalendarCheck size={74} className="stats-kpi__marca-agua" />
                 </article>
 
@@ -71,8 +222,8 @@ function Estadisticas() {
                         <Coins size={18} />
                         <span>Ingresos</span>
                     </div>
-                    <strong>$ 1.920.000</strong>
-                    <small className="stats-delta">↑ +22% vs. período anterior</small>
+                    <strong>{formatearMoneda(metricas.ingresosTotales)}</strong>
+                    <small className="stats-delta">Reservas activas y confirmadas</small>
                     <Coins size={74} className="stats-kpi__marca-agua" />
                 </article>
 
@@ -81,8 +232,8 @@ function Estadisticas() {
                         <Users size={18} />
                         <span>Clientes únicos</span>
                     </div>
-                    <strong>86</strong>
-                    <small className="stats-delta">↑ +12% vs. período anterior</small>
+                    <strong>{metricas.clientesUnicos}</strong>
+                    <small className="stats-delta">Jugadores distintos</small>
                     <Users size={74} className="stats-kpi__marca-agua" />
                 </article>
 
@@ -91,28 +242,17 @@ function Estadisticas() {
                         <LayoutGrid size={18} />
                         <span>Ocupación promedio</span>
                     </div>
-                    <strong>67 %</strong>
-                    <small className="stats-delta">↑ 9 p.p. vs. período anterior</small>
+                    <strong>{metricas.ocupacionPct} %</strong>
+                    <small className="stats-delta">Sobre {canchas.length} canchas activas</small>
                     <div className="stats-kpi__anillo-agua" />
                 </article>
             </section>
 
-            {/* FILA 2: EVOLUCIÓN + OCUPACIÓN + ENCARGADOS */}
             <section className="stats-grid-medio">
-                {/* Gráfico de línea */}
                 <article className="stats-card stats-evolucion">
                     <h3>Evolución de reservas</h3>
 
                     <div className="stats-linea-box">
-                        <div className="stats-eje-y">
-                            <span>50</span>
-                            <span>40</span>
-                            <span>30</span>
-                            <span>20</span>
-                            <span>10</span>
-                            <span>0</span>
-                        </div>
-
                         <div className="stats-svg-wrapper">
                             <svg viewBox="0 0 520 175" preserveAspectRatio="none">
                                 <defs>
@@ -122,8 +262,7 @@ function Estadisticas() {
                                     </linearGradient>
                                 </defs>
 
-                                {/* Líneas horizontales */}
-                                {[15, 45, 75, 105, 135, 165].map((y) => (
+                                {[15, 55, 95, 135, 165].map((y) => (
                                     <line
                                         key={y}
                                         x1="0"
@@ -135,65 +274,48 @@ function Estadisticas() {
                                     />
                                 ))}
 
-                                {/* Área degradada */}
-                                <path
-                                    d="M 10 132 L 45 138 L 80 112 L 115 128 L 145 140 L 185 112 L 225 116 L 260 98 L 295 102 L 335 72 L 375 94 L 425 58 L 465 68 L 510 38 L 510 165 L 10 165 Z"
-                                    fill="url(#areaLima)"
-                                />
+                                <path d={metricas.areaPath} fill="url(#areaLima)" />
 
-                                {/* Línea */}
                                 <polyline
                                     fill="none"
                                     stroke="#B9E769"
                                     strokeWidth="3"
                                     strokeLinecap="round"
                                     strokeLinejoin="round"
-                                    points="10,132 45,138 80,112 115,128 145,140 185,112 225,116 260,98 295,102 335,72 375,94 425,58 465,68 510,38"
+                                    points={metricas.polylinePoints}
                                 />
 
-                                {/* Puntos */}
-                                {[
-                                    [10, 132], [45, 138], [80, 112], [115, 128], [145, 140],
-                                    [185, 112], [225, 116], [260, 98], [295, 102], [335, 72],
-                                    [375, 94], [425, 58], [465, 68], [510, 38]
-                                ].map(([cx, cy], idx) => (
-                                    <circle
-                                        key={idx}
-                                        cx={cx}
-                                        cy={cy}
-                                        r="3.8"
-                                        fill="#B9E769"
-                                    />
+                                {metricas.puntosSvg.map(([cx, cy], idx) => (
+                                    <circle key={idx} cx={cx} cy={cy} r="4.5" fill="#B9E769" />
                                 ))}
                             </svg>
 
                             <div className="stats-eje-x">
-                                <span>1 oct</span>
-                                <span>5 oct</span>
-                                <span>9 oct</span>
-                                <span>13 oct</span>
-                                <span>17 oct</span>
-                                <span>21 oct</span>
-                                <span>25 oct</span>
-                                <span>29 oct</span>
+                                <span>Sem 1</span>
+                                <span>Sem 2</span>
+                                <span>Sem 3</span>
+                                <span>Sem 4</span>
                             </div>
                         </div>
                     </div>
                 </article>
 
-                {/* Donut Ocupación por cancha */}
                 <article className="stats-card stats-donut-card">
                     <h3>Ocupación por cancha</h3>
 
-                    <div className="stats-donut">
+                    <div
+                        className="stats-donut"
+                        style={{
+                            background: `conic-gradient(#B9E769 0% ${metricas.ocupacionPct}%, rgba(185, 231, 105, 0.16) ${metricas.ocupacionPct}% 100%)`
+                        }}
+                    >
                         <div className="stats-donut__centro">
-                            <strong>67%</strong>
+                            <strong>{metricas.ocupacionPct}%</strong>
                             <span>de ocupación<br />general</span>
                         </div>
                     </div>
                 </article>
 
-                {/* Tarjeta Encargados */}
                 <article className="stats-card stats-encargados-mini">
                     <div className="stats-encargados-mini__top">
                         <div>
@@ -207,45 +329,33 @@ function Estadisticas() {
 
                     <div className="stats-encargados-mini__numeros">
                         <div>
-                            <strong><Users size={16} /> 4</strong>
+                            <strong><Users size={16} /> {metricas.empTotal}</strong>
                             <span>Registrados</span>
                         </div>
                         <div>
-                            <strong><span className="dot-lima" /> 3</strong>
+                            <strong><span className="dot-lima" /> {metricas.empActivos}</strong>
                             <span>Activos</span>
                         </div>
                         <div>
-                            <strong><span className="dot-gris" /> 1</strong>
+                            <strong><span className="dot-gris" /> {metricas.empInactivos}</strong>
                             <span>Desactivado</span>
                         </div>
                     </div>
                 </article>
             </section>
 
-            {/* FILA 3: INGRESOS POR SEMANA + FRANJA HORARIA + INSIGHTS */}
             <section className="stats-grid-inferior">
-                {/* Barras verticales */}
                 <article className="stats-card">
                     <h3>Ingresos por semana</h3>
 
                     <div className="stats-barras-box">
-                        <div className="stats-eje-y">
-                            <span>$ 600.000</span>
-                            <span>$ 500.000</span>
-                            <span>$ 400.000</span>
-                            <span>$ 300.000</span>
-                            <span>$ 200.000</span>
-                            <span>$ 100.000</span>
-                            <span>$ 0</span>
-                        </div>
-
                         <div className="stats-barras-area">
-                            {INGRESOS_SEMANA.map((item) => (
+                            {metricas.ingresosSemana.map((item) => (
                                 <div key={item.semana} className="stats-barra-col">
-                                    <div className="stats-barra-track">
+                                    <div className="stats-barra-track" title={formatearMoneda(item.valor)}>
                                         <div
                                             className="stats-barra-fill"
-                                            style={{ height: `${item.porcentaje}%` }}
+                                            style={{ height: `${Math.max(8, item.porcentaje)}%` }}
                                         />
                                     </div>
                                     <span>{item.semana}</span>
@@ -255,7 +365,6 @@ function Estadisticas() {
                     </div>
                 </article>
 
-                {/* Barras horizontales por franja */}
                 <article className="stats-card">
                     <div className="stats-card-titulo-icono">
                         <Clock3 size={18} />
@@ -263,13 +372,13 @@ function Estadisticas() {
                     </div>
 
                     <div className="stats-franjas">
-                        {FRANJAS.map((f) => (
+                        {metricas.franjas.map((f) => (
                             <div key={f.rango} className="stats-franja-fila">
                                 <span className="stats-franja-hora">{f.rango}</span>
                                 <div className="stats-franja-track">
                                     <div
                                         className="stats-franja-fill"
-                                        style={{ width: `${(f.porcentaje / 55) * 100}%` }}
+                                        style={{ width: `${Math.max(4, f.porcentaje)}%` }}
                                     />
                                 </div>
                                 <strong className="stats-franja-pct">{f.porcentaje}%</strong>
@@ -278,7 +387,6 @@ function Estadisticas() {
                     </div>
                 </article>
 
-                {/* Principales insights */}
                 <article className="stats-card stats-insights">
                     <div className="stats-card-titulo-icono">
                         <TrendingUp size={18} />
@@ -291,7 +399,11 @@ function Estadisticas() {
                         </div>
                         <div>
                             <strong>Mayor demanda</strong>
-                            <span>Entre las 16:00 y 20:00 (42% de las reservas)</span>
+                            <span>
+                                {metricas.franjaPico && metricas.totalReservas > 0
+                                    ? `Entre las ${metricas.franjaPico.rango} (${metricas.franjaPico.porcentaje}% de las reservas)`
+                                    : 'Sin reservas registradas'}
+                            </span>
                         </div>
                     </div>
 
@@ -300,8 +412,8 @@ function Estadisticas() {
                             <TrendingUp size={17} />
                         </div>
                         <div>
-                            <strong>Crecimiento</strong>
-                            <span>+18% en reservas respecto al período anterior</span>
+                            <strong>Volumen del período</strong>
+                            <span>{metricas.totalReservas} turnos registrados en los últimos {dias} días</span>
                         </div>
                     </div>
 
@@ -311,7 +423,7 @@ function Estadisticas() {
                         </div>
                         <div>
                             <strong>Cancha más utilizada</strong>
-                            <span>Cancha 1 (72% de ocupación)</span>
+                            <span>{metricas.topCancha}</span>
                         </div>
                     </div>
                 </article>

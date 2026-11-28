@@ -48,13 +48,13 @@ const OPCIONES = [
         nombre: 'Estadísticas',
         Icono: BarChart3,
         ruta: '/admin/estadisticas',
-        roles: [ENCARGADO, ADMIN]
+        roles: [ADMIN] // Solo administrador de complejo
     },
     {
         nombre: 'Encargados',
         Icono: Users,
         ruta: '/admin/empleados',
-        roles: [ADMIN]
+        roles: [ADMIN] // Solo administrador de complejo
     },
     {
         nombre: 'Configuración',
@@ -119,7 +119,7 @@ function LayoutAdmin({ titulo, subtitulo, IconoTitulo, accionDerecha, children }
                 <div className="panel-admin__sidebar-footer">
                     <div className="panel-admin__usuario-pill">
                         <UserRound size={17} />
-                        <span>{ETIQUETA_ROL[usuario?.rol] || 'Administrador'}</span>
+                        <span>{ETIQUETA_ROL[usuario?.rol] || 'Usuario'}</span>
                     </div>
 
                     <button
