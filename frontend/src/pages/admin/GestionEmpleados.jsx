@@ -11,9 +11,17 @@ import LayoutAdmin from '../../components/admin/LayoutAdmin';
 import {
     listarEmpleados,
     crearEmpleado,
-    darDeBajaEmpleado
+    actualizarEmpleado
 } from '../../services/empleadoservice';
 import './GestionEmpleados.css';
+
+const FORM_VACIO = {
+    nombre: '',
+    apellido: '',
+    email: '',
+    telefono: '',
+    password: ''
+};
 
 function GestionEmpleados() {
     const [encargados, setEncargados] = useState([]);
@@ -22,15 +30,10 @@ function GestionEmpleados() {
     const [error, setError] = useState('');
     const [errorModal, setErrorModal] = useState('');
     const [modalAbierto, setModalAbierto] = useState(false);
+    const [editandoId, setEditandoId] = useState(null);
     const [guardando, setGuardando] = useState(false);
-
-    const [formulario, setFormulario] = useState({
-        nombre: '',
-        apellido: '',
-        email: '',
-        telefono: '',
-        password: ''
-    });
+    const [procesandoId, setProcesandoId] = useState(null);
+    const [formulario, setFormulario] = useState(FORM_VACIO);
 
     const cargarEncargados = useCallback(async () => {
         setCargando(true);
@@ -72,63 +75,90 @@ function GestionEmpleados() {
         };
     }, [encargados]);
 
-    function abrirModal() {
+    function abrirModalCrear() {
+        setEditandoId(null);
+        setFormulario(FORM_VACIO);
+        setErrorModal('');
+        setModalAbierto(true);
+    }
+
+    function abrirModalEditar(encargado) {
+        setEditandoId(encargado.id);
+        setFormulario({
+            nombre: encargado.nombre ?? '',
+            apellido: encargado.apellido ?? '',
+            email: encargado.email ?? '',
+            telefono: encargado.telefono ?? '',
+            password: ''
+        });
         setErrorModal('');
         setModalAbierto(true);
     }
 
     async function manejarToggleEstado(encargado) {
         const estaActivo = (encargado.estado ?? 'ACTIVO') === 'ACTIVO';
+        const nuevoEstado = estaActivo ? 'INACTIVO' : 'ACTIVO';
 
-        if (estaActivo) {
-            const confirmar = window.confirm(
-                `¿Desactivar el acceso de ${encargado.nombre} ${encargado.apellido}?`
-            );
-            if (!confirmar) return;
-
-            try {
-                await darDeBajaEmpleado(encargado.id);
-                setEncargados((prev) =>
-                    prev.map((item) =>
-                        item.id === encargado.id ? { ...item, estado: 'INACTIVO' } : item
-                    )
-                );
-            } catch (err) {
-                setError(err.message || 'No se pudo cambiar el estado del encargado.');
-            }
-        } else {
+        setProcesandoId(encargado.id);
+        setError('');
+        try {
+            const actualizado = await actualizarEmpleado(encargado.id, { estado: nuevoEstado });
             setEncargados((prev) =>
                 prev.map((item) =>
-                    item.id === encargado.id ? { ...item, estado: 'ACTIVO' } : item
+                    item.id === encargado.id ? { ...item, ...actualizado, estado: nuevoEstado } : item
                 )
             );
+        } catch (err) {
+            setError(err.message || 'No se pudo cambiar el estado del encargado.');
+        } finally {
+            setProcesandoId(null);
         }
     }
 
-    async function manejarCrear(e) {
+    async function manejarSubmit(e) {
         e.preventDefault();
         setGuardando(true);
         setErrorModal('');
-        try {
-            const payload = {
-                nombre: formulario.nombre.trim(),
-                apellido: formulario.apellido.trim(),
-                email: formulario.email.trim(),
-                password: formulario.password,
-                ...(formulario.telefono.trim() ? { telefono: formulario.telefono.trim() } : {})
-            };
 
-            const creado = await crearEmpleado(payload);
-            const nuevo = creado?.data ?? creado?.usuario ?? creado;
-            if (nuevo && nuevo.id) {
-                setEncargados((prev) => [nuevo, ...prev]);
+        try {
+            if (editandoId) {
+                const payload = {
+                    nombre: formulario.nombre.trim(),
+                    apellido: formulario.apellido.trim(),
+                    email: formulario.email.trim(),
+                    telefono: formulario.telefono.trim()
+                };
+                if (formulario.password.trim()) {
+                    payload.password = formulario.password;
+                }
+
+                const actualizado = await actualizarEmpleado(editandoId, payload);
+                setEncargados((prev) =>
+                    prev.map((item) => (item.id === editandoId ? { ...item, ...actualizado } : item))
+                );
             } else {
-                await cargarEncargados();
+                const payload = {
+                    nombre: formulario.nombre.trim(),
+                    apellido: formulario.apellido.trim(),
+                    email: formulario.email.trim(),
+                    telefono: formulario.telefono.trim(),
+                    password: formulario.password
+                };
+
+                const creado = await crearEmpleado(payload);
+                const nuevo = creado?.data ?? creado;
+                if (nuevo?.id) {
+                    setEncargados((prev) => [nuevo, ...prev]);
+                } else {
+                    await cargarEncargados();
+                }
             }
-            setFormulario({ nombre: '', apellido: '', email: '', telefono: '', password: '' });
+
+            setFormulario(FORM_VACIO);
+            setEditandoId(null);
             setModalAbierto(false);
         } catch (err) {
-            setErrorModal(err.message || 'No se pudo agregar el encargado. Revisá los datos.');
+            setErrorModal(err.message || 'No se pudieron guardar los datos del encargado.');
         } finally {
             setGuardando(false);
         }
@@ -174,7 +204,7 @@ function GestionEmpleados() {
                 <button
                     type="button"
                     className="encargados-btn-agregar"
-                    onClick={abrirModal}
+                    onClick={abrirModalCrear}
                 >
                     <Plus size={19} strokeWidth={2.5} />
                     <span>Agregar encargado</span>
@@ -261,9 +291,10 @@ function GestionEmpleados() {
                                                         type="button"
                                                         role="switch"
                                                         aria-checked={activo}
+                                                        disabled={procesandoId === encargado.id}
                                                         className={`toggle-switch ${activo ? 'activo' : ''}`}
                                                         onClick={() => manejarToggleEstado(encargado)}
-                                                        title={activo ? 'Desactivar' : 'Activar'}
+                                                        title={activo ? 'Desactivar' : 'Reactivar'}
                                                     >
                                                         <span className="toggle-switch__thumb" />
                                                     </button>
@@ -271,6 +302,7 @@ function GestionEmpleados() {
                                                     <button
                                                         type="button"
                                                         className="btn-editar-icono"
+                                                        onClick={() => abrirModalEditar(encargado)}
                                                         title="Editar encargado"
                                                     >
                                                         <Pencil size={17} />
@@ -293,7 +325,7 @@ function GestionEmpleados() {
                         onClick={(e) => e.stopPropagation()}
                     >
                         <div className="encargados-modal__header">
-                            <h3>Nuevo encargado</h3>
+                            <h3>{editandoId ? 'Editar encargado' : 'Nuevo encargado'}</h3>
                             <button
                                 type="button"
                                 onClick={() => setModalAbierto(false)}
@@ -309,7 +341,7 @@ function GestionEmpleados() {
                             </div>
                         )}
 
-                        <form onSubmit={manejarCrear} className="encargados-modal__form">
+                        <form onSubmit={manejarSubmit} className="encargados-modal__form">
                             <div className="encargados-modal__grid">
                                 <label>
                                     <span>Nombre</span>
@@ -355,6 +387,7 @@ function GestionEmpleados() {
                                 <span>Teléfono</span>
                                 <input
                                     type="tel"
+                                    required
                                     value={formulario.telefono}
                                     onChange={(e) =>
                                         setFormulario({ ...formulario, telefono: e.target.value })
@@ -364,16 +397,20 @@ function GestionEmpleados() {
                             </label>
 
                             <label>
-                                <span>Contraseña inicial</span>
+                                <span>
+                                    {editandoId
+                                        ? 'Nueva contraseña (opcional, mín. 8 caracteres)'
+                                        : 'Contraseña inicial (mín. 8 caracteres)'}
+                                </span>
                                 <input
                                     type="password"
-                                    required
-                                    minLength={6}
+                                    required={!editandoId}
+                                    minLength={8}
                                     value={formulario.password}
                                     onChange={(e) =>
                                         setFormulario({ ...formulario, password: e.target.value })
                                     }
-                                    placeholder="Mínimo 6 caracteres"
+                                    placeholder="Mínimo 8 caracteres"
                                 />
                             </label>
 
@@ -390,7 +427,11 @@ function GestionEmpleados() {
                                     className="encargados-btn-agregar encargados-btn-agregar--modal"
                                     disabled={guardando}
                                 >
-                                    {guardando ? 'Guardando...' : 'Crear encargado'}
+                                    {guardando
+                                        ? 'Guardando...'
+                                        : editandoId
+                                        ? 'Guardar cambios'
+                                        : 'Crear encargado'}
                                 </button>
                             </div>
                         </form>
