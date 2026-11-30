@@ -12,9 +12,10 @@ async function iniciarServidor() {
         await sequelize.authenticate();
         console.log('Conexión a la base de datos establecida');
 
-        // Solo iniciamos Express cuando la conexión fue exitosa.
-        app.listen(3001, '0.0.0.0', () => {
-            console.log('API en 3001');
+        // Render (y otros hostings) indican el puerto en PORT; en Docker usamos 3001
+        const puerto = process.env.PORT || 3001;
+        app.listen(puerto, '0.0.0.0', () => {
+            console.log(`API en ${puerto}`);
         });
     } catch (error) {
         console.error('No se pudo conectar a la base de datos:', error);
