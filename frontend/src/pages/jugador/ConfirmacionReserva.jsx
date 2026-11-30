@@ -1,5 +1,5 @@
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
     ArrowLeft,
@@ -15,6 +15,7 @@ import {
 import LayoutJugador from '../../components/jugador/LayoutJugador';
 import './ConfirmacionReserva.css';
 import canchaMDQ from '../../assets/complejos/canchita-mdq/canchareservada.jpg';
+import { consultarDisponibilidad } from '../../services/reserva.service';
 
 function ConfirmacionReserva() {
     const navigate = useNavigate();
@@ -26,35 +27,62 @@ function ConfirmacionReserva() {
     const cancha = datos.cancha || {};
     const busqueda = datos.busqueda || {};
 
-const horarios = busqueda.horarios?.length
-    ? busqueda.horarios
-    : [
-        '08:00hs',
-        '09:00hs',
-        '10:00hs',
-        '11:00hs',
-        '12:00hs',
-        '13:00hs',
-        '14:00hs',
-        '15:00hs',
-        '16:00hs',
-        '17:00hs',
-        '18:00hs',
-        '19:00hs',
-        '20:00hs',
-        '21:00hs',
-        '22:00hs',
-        '23:00hs',
-    ];
-
-    const [horarioSeleccionado, setHorarioSeleccionado] = useState(
-        horarios.length === 1 ? horarios[0] : null
-    );
+    const [horarioSeleccionado, setHorarioSeleccionado] = useState(null);
 
     const [fechaSeleccionada, setFechaSeleccionada] = useState(busqueda.fecha || '');
     const fecha = fechaSeleccionada;
     const tipo = cancha.tipo || busqueda.tipo || '';
     const precio = cancha.precio || 0;
+    const [horariosDisponibles, setHorariosDisponibles] = useState([]);
+    const [cargandoHorarios, setCargandoHorarios] = useState(false);
+    const [errorHorarios, setErrorHorarios] = useState('');
+
+    useEffect(() => {
+        if (!cancha.id || !fechaSeleccionada) {
+            setHorariosDisponibles([]);
+            setHorarioSeleccionado(null);
+            return;
+        }
+
+        let cancelado = false;
+
+        const cargarDisponibilidad = async () => {
+            setCargandoHorarios(true);
+            setErrorHorarios('');
+            setHorarioSeleccionado(null);
+
+            try {
+                const respuesta = await consultarDisponibilidad(
+                    cancha.id,
+                    fechaSeleccionada
+                );
+
+                if (!cancelado) {
+                    setHorariosDisponibles(
+                        respuesta.horarios_disponibles || []
+                    );
+                }
+            } catch (error) {
+                if (!cancelado) {
+                    setHorariosDisponibles([]);
+                    setErrorHorarios(
+                        error.message || 'No se pudo consultar la disponibilidad.'
+                    );
+                }
+            } finally {
+                if (!cancelado) {
+                    setCargandoHorarios(false);
+                }
+            }
+        };
+
+        cargarDisponibilidad();
+
+        return () => {
+            cancelado = true;
+        };
+    }, [cancha.id, fechaSeleccionada]);
+
 
     const volver = () => {
         navigate(-1);
@@ -155,52 +183,48 @@ const horarios = busqueda.horarios?.length
                     
                     {/* Horario */}
                     <div className="confirmacion__horarios">
-                        {horarios.length > 1 ? (
-                            <>
-                                <h3>Seleccioná el horario</h3>
-                        
-                                <p>
-                                    Elegí uno de los horarios que
-                                    seleccionaste en la búsqueda.
-                                </p>
-                        
-                                <div className="confirmacion__horarios-lista">
-                                    {horarios.map((horario) => (
-                                        <button
-                                            key={horario}
-                                            type="button"
-                                            className={`confirmacion__horario ${
-                                                horarioSeleccionado === horario
-                                                    ? 'confirmacion__horario--activo'
-                                                    : ''
-                                            }`}
-                                            onClick={() => setHorarioSeleccionado(horario)}
-                                        >
-                                            <Clock />
-                                            <strong>{horario}</strong>
-                                        
-                                            {horarioSeleccionado === horario && (
-                                                <CheckCircle />
-                                            )}
-                                        </button>
-                                    ))}
-                                </div>
-                            </>
+                        <h3>Seleccioná el horario</h3>
+
+                        {cargandoHorarios ? (
+                            <p>Consultando horarios disponibles...</p>
+                        ) : errorHorarios ? (
+                            <p>{errorHorarios}</p>
+                        ) : horariosDisponibles.length === 0 ? (
+                            <p>No hay horarios disponibles para esta fecha.</p>
                         ) : (
                             <>
-                                <h3>Horario seleccionado</h3>
-                        
-                                <div className="confirmacion__horario confirmacion__horario--activo">
-                                    <Clock />
-                                    <strong>
-                                        {horarioSeleccionado || 'Sin horario'}
-                                    </strong>
-                                    <CheckCircle />
+                                <p>Elegí uno de los horarios disponibles.</p>
+
+                                <div className="confirmacion__horarios-lista">
+                                    {horariosDisponibles.map((horario) => {
+                                        const hora = `${horario.hora_inicio.slice(0, 5)} - ${horario.hora_fin.slice(0, 5)}`;
+
+                                        return (
+                                            <button
+                                                key={horario.id || horario.hora_inicio}
+                                                type="button"
+                                                className={`confirmacion__horario ${
+                                                    horarioSeleccionado === horario.hora_inicio
+                                                        ? 'confirmacion__horario--activo'
+                                                        : ''
+                                                }`}
+                                                onClick={() =>
+                                                    setHorarioSeleccionado(horario.hora_inicio)
+                                                }
+                                            >
+                                                <Clock />
+                                                <strong>{hora}</strong>
+
+                                                {horarioSeleccionado === horario.hora_inicio && (
+                                                    <CheckCircle />
+                                                )}
+                                            </button>
+                                        );
+                                    })}
                                 </div>
                             </>
                         )}
                     </div>
-                    
                     {/* Precio */}
                     <div className="confirmacion__precio">
                         <div>

@@ -35,6 +35,7 @@ function validar(datos) {
     const errores = {};
 
     if (!datos.nombre.trim()) errores.nombre = 'Ingresá el nombre del complejo.';
+    if (!datos.ciudad.trim()) errores.ciudad = 'Ingresá la ciudad del complejo.' 
     if (!datos.direccion.trim()) errores.direccion = 'Ingresá la dirección.';
     if (!datos.telefono.trim()) errores.telefono = 'Ingresá un teléfono de contacto.';
     if (!datos.descripcion.trim()) errores.descripcion = 'Escribí una descripción breve.';

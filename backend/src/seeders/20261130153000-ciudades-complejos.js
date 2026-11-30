@@ -19,6 +19,7 @@ module.exports = {
             {
             nombre: 'La Canchita MDQ',
             direccion: 'Av. Juan B. Justo 2850',
+            ciudad: 'Mar del Plata',
             telefono: '+54 223 456-7890',
             descripcion: 'Complejo de fútbol con canchas de césped sintético, iluminación profesional y un ambiente ideal para jugar con amigos.',
             imagen_url: null,

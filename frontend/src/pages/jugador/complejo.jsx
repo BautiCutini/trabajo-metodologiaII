@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import {
     ArrowLeft,
@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 
 import LayoutJugador from '../../components/jugador/LayoutJugador';
+import { listarCanchasDelComplejo } from '../../services/cancha.service';
 import './complejo.css';
 
 import buffet from '../../assets/complejos/canchita-mdq/buffet-lacanchita.jpg';
@@ -34,63 +35,75 @@ const imagenes = [
     estacionamiento,
 ];
 
+const imagenesCanchas = [
+    cancha1,
+    cancha2,
+    cancha3,
+    cancha4,
+];
+
 function Complejo() {
-    
     const navigate = useNavigate();
     const location = useLocation();
+
     const busqueda = location.state?.busqueda || {};
-    
+    const complejoRecibido = location.state?.complejo || {};
+
+    const complejoId =
+        complejoRecibido.id ||
+        location.state?.complejoId;
+
     const complejo = {
-        nombre: 'La Canchita MDQ',
-        ciudad: 'Mar del Plata',
-        telefono: '+54 223 456-7890',
-        rating: 4.8,
-        resenas: 127,
+        ...complejoRecibido,
+        nombre: complejoRecibido.nombre || 'La Canchita MDQ',
+        ciudad: complejoRecibido.ciudad || 'Mar del Plata',
+        telefono: complejoRecibido.telefono || '+54 223 456-7890',
+        rating: complejoRecibido.rating || 4.8,
+        resenas: complejoRecibido.resenas || 127,
         descripcion:
+            complejoRecibido.descripcion ||
             'Complejo de fútbol con canchas de césped sintético, iluminación profesional y un ambiente ideal para jugar con amigos.',
-        tipos: ['Fútbol 5', 'Fútbol 7'],
-        precio: 18000,
+        imagenes,
         horarios: 'Todos los días · 08:00 a 00:00',
-        imagenes: imagenes,
-        canchas: [
-            {
-                id: 1,
-                nombre: 'Cancha 1',
-                tipo: 'Fútbol 5',
-                precio: 18000,
-                estado: 'disponible',
-                imagen: cancha1,
-            },
-            {
-                id: 2,
-                nombre: 'Cancha 2',
-                tipo: 'Fútbol 5',
-                precio: 18000,
-                estado: 'ocupada',
-                imagen: cancha2,
-            },
-            {
-                id: 3,
-                nombre: 'Cancha 3',
-                tipo: 'Fútbol 7',
-                precio: 20000,
-                estado: 'mantenimiento',
-                imagen: cancha3,
-            },
-            {
-                id: 4,
-                nombre: 'Cancha 4',
-                tipo: 'Fútbol 7',
-                precio: 20000,
-                estado: 'disponible',
-                imagen: cancha4,
-            },
-        ],
     };
+
+    const [canchas, setCanchas] = useState([]);
+    const [cargandoCanchas, setCargandoCanchas] = useState(true);
+    const [errorCanchas, setErrorCanchas] = useState('');
 
     const [imagenSeleccionada, setImagenSeleccionada] = useState(0);
     const [favorito, setFavorito] = useState(false);
     const [canchaSeleccionada, setCanchaSeleccionada] = useState(null);
+
+    useEffect(() => {
+        async function cargarCanchas() {
+            if (!complejoId) {
+                setErrorCanchas(
+                    'No se recibió el ID del complejo para consultar sus canchas.'
+                );
+                setCargandoCanchas(false);
+                return;
+            }
+
+            try {
+                setCargandoCanchas(true);
+                setErrorCanchas('');
+
+                const resultado = await listarCanchasDelComplejo(complejoId);
+
+                setCanchas(resultado || []);
+            } catch (error) {
+                console.error(error);
+                setErrorCanchas(
+                    error.message || 'No se pudieron cargar las canchas.'
+                );
+            } finally {
+                setCargandoCanchas(false);
+            }
+        }
+
+        cargarCanchas();
+    }, [complejoId]);
 
     const copiarTelefono = () => {
         navigator.clipboard.writeText(complejo.telefono);
@@ -102,10 +115,15 @@ function Complejo() {
             complejo.imagenes.length
         );
     };
-    
-    const [imagenActiva, setImagenActiva] = useState(0);
-    
-    
+
+    // Filtrado provisional por los tipos enviados desde la búsqueda.
+    // La disponibilidad real se consultará posteriormente por fecha.
+    const canchasFiltradas = busqueda.tipos?.length
+        ? canchas.filter((cancha) =>
+            busqueda.tipos.includes(cancha.tipo)
+        )
+        : canchas;
+
     return (
         <LayoutJugador>
             <section className="complejo">
@@ -138,7 +156,9 @@ function Complejo() {
                         <button
                             type="button"
                             className={`complejo__favorito ${
-                                favorito ? 'complejo__favorito--activo' : ''
+                                favorito
+                                    ? 'complejo__favorito--activo'
+                                    : ''
                             }`}
                             onClick={() => setFavorito(!favorito)}
                         >
@@ -164,6 +184,7 @@ function Complejo() {
                                 alt={complejo.nombre}
                                 className="complejo__foto-principal"
                             />
+
                             <button
                                 type="button"
                                 className="complejo__galeria-flecha complejo__galeria-flecha--izquierda"
@@ -179,7 +200,6 @@ function Complejo() {
                             >
                                 <ArrowRight />
                             </button>
-
                         </div>
 
                         <div className="complejo__miniaturas">
@@ -192,11 +212,14 @@ function Complejo() {
                                             ? 'complejo__miniatura--activa'
                                             : ''
                                     }`}
-                                    onClick={() => setImagenSeleccionada(index)}
+                                    onClick={() =>
+                                        setImagenSeleccionada(index)
+                                    }
                                 >
-                                    {imagen && (
-                                        <img src={imagen} alt={`Imagen ${index + 1}`} />
-                                    )}
+                                    <img
+                                        src={imagen}
+                                        alt={`Imagen ${index + 1}`}
+                                    />
                                 </button>
                             ))}
                         </div>
@@ -229,9 +252,10 @@ function Complejo() {
                             <strong>Tipos de cancha</strong>
 
                             <div className="complejo__etiquetas">
-                                {complejo.tipos.map((tipo) => (
-                                    <span key={tipo}>{tipo}</span>
-                                ))}
+                                {[...new Set(canchas.map((c) => c.tipo))]
+                                    .map((tipo) => (
+                                        <span key={tipo}>{tipo}</span>
+                                    ))}
                             </div>
                         </div>
 
@@ -242,7 +266,15 @@ function Complejo() {
                             <p>
                                 Desde{' '}
                                 <span>
-                                    ${complejo.precio.toLocaleString('es-AR')} / turno
+                                    $
+                                    {canchas.length
+                                        ? Math.min(
+                                            ...canchas.map((c) =>
+                                                Number(c.precio)
+                                            )
+                                        ).toLocaleString('es-AR')
+                                        : 0}
+                                    {' / turno'}
                                 </span>
                             </p>
                         </div>
@@ -263,85 +295,135 @@ function Complejo() {
                         Canchas del complejo
                     </h2>
 
-                    <div className="complejo__canchas-lista">
-                    {(
-                        busqueda.tipos?.length
-                            ? complejo.canchas.filter((cancha) =>
-                            busqueda.tipos.includes(cancha.tipo)
-                            )
-                            : complejo.canchas
-                    ).map((cancha) => (
-                            <article
-                                key={cancha.id}
-                                className={`complejo__cancha ${
-                                canchaSeleccionada?.id === cancha.id
-                                    ? 'complejo__cancha--seleccionada'
-                                    : ''
-                                } ${
-                                cancha.estado !== 'disponible'
-                                    ? 'complejo__cancha--bloqueada'
-                                    : ''
-                                }`}
-                                onClick={() => {
-                                    if (cancha.estado === 'disponible') {
-                                        setCanchaSeleccionada(cancha);
-                                    }
-                                }}
-                                role={cancha.estado === 'disponible' ? 'button' : undefined}
-                                tabIndex={cancha.estado === 'disponible' ? 0 : undefined}
-                                aria-pressed={
-                                    cancha.estado === 'disponible'
-                                        ? canchaSeleccionada?.id === cancha.id
-                                        : undefined
-                                }
-                            >
-                                <div
-                                    className={`complejo__estado complejo__estado--${cancha.estado}`}
-                                >
-                                    {cancha.estado === 'disponible' && (
-                                        <>
-                                            <Check />
-                                            Disponible
-                                        </>
-                                    )}
+                    {cargandoCanchas && (
+                        <p>Cargando canchas...</p>
+                    )}
 
-                                    {cancha.estado === 'ocupada' && (
-                                        <>
-                                            <X />
-                                            Ocupada
-                                        </>
-                                    )}
+                    {errorCanchas && (
+                        <p className="complejo__error">
+                            {errorCanchas}
+                        </p>
+                    )}
 
-                                    {cancha.estado === 'mantenimiento' && (
-                                        <>
-                                            <Wrench />
-                                            Mantenimiento
-                                        </>
-                                    )}
-                                </div>
-                                
-                                <img
-                                    src={cancha.imagen}
-                                    alt={cancha.nombre}
-                                    className="complejo__cancha-imagen"
-                                />
-                                
-                                <div className="complejo__cancha-info">
-                                    <div className="complejo__cancha-datos">
-                                        <div className="complejo__cancha-titulo">
-                                            <Goal />
-                                            <h3>{cancha.nombre}</h3>
-                                        </div>
-                                        <div className="complejo__cancha-detalle">
-                                            <p>{cancha.tipo}</p>
-                                            <strong>${cancha.precio.toLocaleString('es-AR')} / turno</strong>
-                                        </div>
-                                    </div>
-                                    <ArrowRight />
-                                </div>
-                            </article>
-                        ))}
-                    </div>
+                    {!cargandoCanchas &&
+                        !errorCanchas &&
+                        canchasFiltradas.length === 0 && (
+                            <p>
+                                No hay canchas disponibles para mostrar
+                                en este complejo.
+                            </p>
+                        )}
+
+                    {!cargandoCanchas &&
+                        !errorCanchas &&
+                        canchasFiltradas.length > 0 && (
+                            <div className="complejo__canchas-lista">
+                                {canchasFiltradas.map((cancha, index) => {
+                                    const seleccionable =
+                                        cancha.estado === 'ACTIVO';
+
+                                    const imagen =
+                                        imagenesCanchas[
+                                            index % imagenesCanchas.length
+                                        ];
+
+                                    return (
+                                        <article
+                                            key={cancha.id}
+                                            className={`complejo__cancha ${
+                                                canchaSeleccionada?.id ===
+                                                cancha.id
+                                                    ? 'complejo__cancha--seleccionada'
+                                                    : ''
+                                            } ${
+                                                !seleccionable
+                                                    ? 'complejo__cancha--bloqueada'
+                                                    : ''
+                                            }`}
+                                            onClick={() => {
+                                                if (seleccionable) {
+                                                    setCanchaSeleccionada(
+                                                        cancha
+                                                    );
+                                                }
+                                            }}
+                                            role={
+                                                seleccionable
+                                                    ? 'button'
+                                                    : undefined
+                                            }
+                                            tabIndex={
+                                                seleccionable ? 0 : undefined
+                                            }
+                                            aria-pressed={
+                                                seleccionable
+                                                    ? canchaSeleccionada?.id ===
+                                                        cancha.id
+                                                    : undefined
+                                            }
+                                        >
+                                            <div
+                                                className={`complejo__estado complejo__estado--${
+                                                    seleccionable
+                                                        ? 'disponible'
+                                                        : 'mantenimiento'
+                                                }`}
+                                            >
+                                                {seleccionable ? (
+                                                    <>
+                                                        <Check />
+                                                        Activa
+                                                    </>
+                                                ) : (
+                                                    <>
+                                                        <Wrench />
+                                                        Inactiva
+                                                    </>
+                                                )}
+                                            </div>
+
+                                            <img
+                                                src={
+                                                    cancha.imagen_url ||
+                                                    imagen
+                                                }
+                                                alt={cancha.nombre}
+                                                className="complejo__cancha-imagen"
+                                            />
+
+                                            <div className="complejo__cancha-info">
+                                                <div className="complejo__cancha-datos">
+                                                    <div className="complejo__cancha-titulo">
+                                                        <Goal />
+                                                        <h3>
+                                                            {cancha.nombre}
+                                                        </h3>
+                                                    </div>
+
+                                                    <div className="complejo__cancha-detalle">
+                                                        <p>
+                                                            {cancha.tipo}
+                                                        </p>
+
+                                                        <strong>
+                                                            $
+                                                            {Number(
+                                                                cancha.precio
+                                                            ).toLocaleString(
+                                                                'es-AR'
+                                                            )}
+                                                            {' / turno'}
+                                                        </strong>
+                                                    </div>
+                                                </div>
+
+                                                <ArrowRight />
+                                            </div>
+                                        </article>
+                                    );
+                                })}
+                            </div>
+                        )}
                 </section>
 
                 {/* Reservar */}
