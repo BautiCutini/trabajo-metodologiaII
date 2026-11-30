@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
 import {
     MapPin,
     ChevronDown,
@@ -9,18 +10,44 @@ import {
     Clock,
     RotateCcw,
     ArrowRight,
-} 
-
-from 'lucide-react';
+    Search,
+    Check,
+    Heart,
+    Star,
+} from 'lucide-react';
 
 import LayoutJugador from '../../components/jugador/LayoutJugador';
 import './reservas.css';
+import { listarComplejos } from '../../services/complejo.service';
 
 function Reservas() {
     
     const [filtrosAbiertos, setFiltrosAbiertos] = useState(false);
     const [fechaSeleccionada, setFechaSeleccionada] = useState('');
     const [filtrosAplicados, setFiltrosAplicados] = useState(null);
+    const [complejos, setComplejos] = useState([]);
+    const [cargando, setCargando] = useState(true);
+    const [error, setError] = useState(null);
+    
+    
+    useEffect(() => {
+        const cargarComplejos = async () => {
+            try {
+                setCargando(true);
+                const datos = await listarComplejos();
+                setComplejos(datos);
+            } catch (error) {
+                setError(error.message || 'Error al cargar los complejos');
+            } finally {
+                setCargando(false);
+            }
+            const datos = await listarComplejos();
+            setComplejos(datos);
+            console.log('DATOS DEL BACKEND:', datos);
+        };
+        
+        cargarComplejos();
+    }, []);
     
     const limpiarFiltros = () => {
         setFechaSeleccionada('');
@@ -67,7 +94,96 @@ function Reservas() {
             );
         };
     
+    const [ciudadSeleccionada, setCiudadSeleccionada] = useState('');
+    const [selectorCiudadAbierto, setSelectorCiudadAbierto] = useState(false);
+    const [busquedaCiudad, setBusquedaCiudad] = useState('');
     
+    const ciudades = [
+        'Mar del Plata',
+        'Buenos Aires',
+        'La Plata',
+        'Tandil',
+        'Balcarce',
+        'Necochea',
+        'Bahía Blanca',
+        'Córdoba',
+        'Rosario',
+        'Mendoza',
+    ];
+    
+    const ciudadesFiltradas = ciudades.filter((ciudad) =>
+        ciudad.toLowerCase().includes(busquedaCiudad.toLowerCase())
+    );
+    
+    const seleccionarCiudad = (ciudad) => {
+        setCiudadSeleccionada(ciudad);
+        setSelectorCiudadAbierto(false);
+        setBusquedaCiudad('');
+        limpiarFiltros();
+    };
+    
+    /* const complejos = [
+        {
+            id: 1,
+            nombre: 'La Canchita MDQ',
+            ciudad: 'Mar del Plata',
+            imagen: '/images/complejo-norte.jpg',
+            rating: 4.8,
+            tipos: ['Fútbol 5', 'Fútbol 7'],
+            precio: 18000,
+        },
+        {
+            id: 2,
+            nombre: 'Complejo Los Pinos',
+            ciudad: 'Mar del Plata',
+            imagen: '/images/complejo-norte.jpg',
+            rating: 4.6,
+            tipos: ['Fútbol 5', 'Fútbol 7', 'Fútbol 9'],
+            precio: 20000,
+        },
+        {
+            id: 3,
+            nombre: 'El Potrero',
+            ciudad: 'Mar del Plata',
+            imagen: '/images/complejo-norte.jpg',
+            rating: 4.7,
+            tipos: ['Fútbol 5', 'Fútbol 7'],
+            precio: 22000,
+        },
+        {
+            id: 4,
+            nombre: 'MDQ Fútbol',
+            ciudad: 'Mar del Plata',
+            imagen: '/images/complejo-norte.jpg',
+            rating: 4.5,
+            tipos: ['Fútbol 5', 'Fútbol 7', 'Fútbol 11'],
+            precio: 17000,
+        },
+        {
+            id: 5,
+            nombre: 'Complejo Norte',
+            ciudad: 'Mar del Plata',
+            imagen: '/images/complejo-norte.jpg',
+            rating: 4.9,
+            tipos: ['Fútbol 5', 'Fútbol 7'],
+            precio: 15000,
+        },
+        {
+            id: 6,
+            nombre: 'Zona F5',
+            ciudad: 'Mar del Plata',
+            imagen: '/images/complejo-norte.jpg',
+            rating: 4.6,
+            tipos: ['Fútbol 5'],
+            precio: 24000,
+        },
+    ];
+    */
+    const complejosFiltrados = complejos.filter(
+        (complejo) => complejo.ciudad === ciudadSeleccionada
+    );
+    
+    const navigate = useNavigate();
     
     return (
         <LayoutJugador>
@@ -86,17 +202,61 @@ function Reservas() {
                 {/* Buscador y filtros */}
                 <div className="reservas__busqueda">
                 
-                    <button
-                        type="button"
-                        className="reservas__selector-ciudad"
-                    >
-                        <MapPin className="reservas__icono-ubicacion" />
-                        
-                        <span>Seleccioná tu ciudad</span>
-                        
-                        <ChevronDown className="reservas__flecha" />
-                    </button>
-                    
+                    <div className="reservas__selector-ciudad-contenedor">
+                        <button
+                            type="button"
+                            className="reservas__selector-ciudad"
+                            onClick={() => setSelectorCiudadAbierto((previo) => !previo)}
+                        >
+                            <MapPin className="reservas__icono-ubicacion" />
+                            <span>
+                                {ciudadSeleccionada || 'Seleccioná tu ciudad'}
+                            </span>
+                            <ChevronDown
+                                className={`reservas__flecha ${
+                                    selectorCiudadAbierto ? 'reservas__flecha--abierta' : ''
+                                }`}
+                            />
+                        </button>
+                        {selectorCiudadAbierto && (
+                            <div className="reservas__dropdown-ciudad">
+                                <div className="reservas__buscador-ciudad">
+                                    <Search />
+                                    <input
+                                        type="text"
+                                        placeholder="Buscar ciudad..."
+                                        value={busquedaCiudad}
+                                        onChange={(e) => setBusquedaCiudad(e.target.value)}
+                                    />
+                                </div>
+                                <div className="reservas__lista-ciudades">
+                                    {ciudadesFiltradas.map((ciudad) => (
+                                        <button
+                                            key={ciudad}
+                                            type="button"
+                                            className={`reservas__opcion-ciudad ${
+                                                ciudadSeleccionada === ciudad
+                                                    ? 'reservas__opcion-ciudad--activa'
+                                                    : ''
+                                            }`}
+                                            onClick={() => seleccionarCiudad(ciudad)}
+                                        >
+                                            <MapPin />
+                                            <span>{ciudad}</span>
+                                            {ciudadSeleccionada === ciudad && (
+                                                <Check />
+                                            )}
+                                        </button>
+                                    ))}
+                                    {ciudadesFiltradas.length === 0 && (
+                                        <p className="reservas__ciudades-sin-resultados">
+                                            No se encontraron ciudades.
+                                        </p>
+                                    )}
+                                </div>
+                            </div>
+                        )}
+                    </div>
                     <button
                         type="button"
                         className="reservas__boton-filtros"
@@ -106,6 +266,94 @@ function Reservas() {
                         <span>Filtrar por</span>
                     </button>
                 </div>
+                
+                {/* Listado de complejos */}
+                {ciudadSeleccionada && (
+                    <section className="reservas__resultados">
+                        <h2 className="reservas__resultados-titulo">
+                            <span>{complejosFiltrados.length}</span> complejos en {ciudadSeleccionada}
+                        </h2>
+                        <div className="reservas__lista-complejos">
+                            {complejosFiltrados.map((complejo) => (
+                                <article
+                                    key={complejo.id}
+                                    className="reservas__card-complejo"
+                                >
+                                    {/* Imagen y favorito */}
+                                    <div className="reservas__card-imagen">
+                                        {complejo.imagen ? (
+                                            <img
+                                                src={complejo.imagen}
+                                                alt={complejo.nombre}
+                                            />
+                                        ) : (
+                                            <div className="reservas__imagen-placeholder">
+                                                <Goal />
+                                            </div>
+                                        )}
+                                        <button
+                                            type="button"
+                                            className="reservas__favorito"
+                                            aria-label="Agregar a favoritos"
+                                        >
+                                            <Heart />
+                                        </button>
+                                    </div>
+                                    {/* Información del complejo */}
+                                    <div className="reservas__card-informacion">
+                                        <h3>{complejo.nombre}</h3>
+                                        <p className="reservas__card-ubicacion">
+                                            <MapPin />
+                                            {complejo.ciudad}
+                                        </p>
+                                        <p className="reservas__card-rating">
+                                            <Star />
+                                            {complejo.rating}
+                                        </p>
+                                    </div>
+                                    {/* Tipos de cancha */}
+                                    <div className="reservas__card-tipos">
+                                        <h4>Canchas disponibles</h4>
+                                        <div className="reservas__card-tipos-lista">
+                                            {complejo.tipos.map((tipo) => (
+                                                <span
+                                                    key={tipo}
+                                                    className="reservas__tipo-etiqueta"
+                                                >
+                                                    <Goal />
+                                                    {tipo}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    </div>
+                                    {/* Horario */}
+                                    <div className="reservas__card-horario">
+                                        <span>Desde</span>
+                                        <p>
+                                            ${complejo.precio.toLocaleString('es-AR')} <small>/ turno</small>
+                                        </p>
+                                    </div>
+                                    {/* Acción */}
+                                    <button
+                                        type="button"
+                                        className="reservas__ver-complejo"
+                                        onClick={() =>
+                                            navigate('/complejo', {
+                                                state: {
+                                                    complejo,
+                                                    busqueda: filtrosAplicados,
+                                                },
+                                            })
+                                        }
+                                    >
+                                        Ver complejo
+                                        <ArrowRight />
+                                    </button>
+                                </article>
+                            ))}
+                        </div>
+                    </section>
+                )}
                 
                 {/* Modal de filtros */}
                 {filtrosAbiertos && (
