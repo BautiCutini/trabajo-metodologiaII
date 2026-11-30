@@ -196,7 +196,7 @@ function GestionReservas() {
                                             </td>
                                             <td>
                                                 <div className="reserva-fecha-hora">
-                                                    <span>{formatearFecha(reserva.fecha)}</span>
+                                                    <span>{formatearFecha(reserva.fecha_turno)}</span>
                                                     <small>
                                                         <Clock size={13} />
                                                         {formatearHora(reserva.hora_inicio)} -{' '}
