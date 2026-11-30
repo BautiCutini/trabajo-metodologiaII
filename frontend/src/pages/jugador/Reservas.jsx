@@ -420,7 +420,7 @@ function Reservas() {
                                         <h3>Tipo de cancha</h3>
                                     </div>
                                     <div className="reservas__tipos-cancha">
-                                        {(tiposCanchas ?? []).map((tipo) => (
+                                        {tiposCancha.map((tipo) => (
                                             <button
                                                 key={tipo}
                                                 type="button"
