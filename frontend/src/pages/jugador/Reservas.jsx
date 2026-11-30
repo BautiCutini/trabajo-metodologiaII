@@ -315,7 +315,7 @@ function Reservas() {
                                     <div className="reservas__card-tipos">
                                         <h4>Canchas disponibles</h4>
                                         <div className="reservas__card-tipos-lista">
-                                            {complejo.tipos.map((tipo) => (
+                                            {(complejo.tipos || []).map((tipo) => (
                                                 <span
                                                     key={tipo}
                                                     className="reservas__tipo-etiqueta"
@@ -330,7 +330,7 @@ function Reservas() {
                                     <div className="reservas__card-horario">
                                         <span>Desde</span>
                                         <p>
-                                            ${complejo.precio.toLocaleString('es-AR')} <small>/ turno</small>
+                                            ${(complejo.precio ?? 0).toLocaleString('es-AR')}
                                         </p>
                                     </div>
                                     {/* Acción */}
@@ -420,7 +420,7 @@ function Reservas() {
                                         <h3>Tipo de cancha</h3>
                                     </div>
                                     <div className="reservas__tipos-cancha">
-                                        {tiposCancha.map((tipo) => (
+                                        {(tiposCanchas ?? []).map((tipo) => (
                                             <button
                                                 key={tipo}
                                                 type="button"

@@ -4,18 +4,41 @@ const { leerPaginacion, respuestaPaginada } = require('../utils/paginacion');
 const { contieneSinAcentos } = require('../utils/busqueda');
 
 const CAMPOS_ORDENABLES = ['id', 'nombre'];
-const CAMPOS_EDITABLES = ['nombre', 'direccion', 'telefono', 'descripcion', 'imagen_url','latitud', 'longitud', 'estado'];
-const CAMPOS_OBLIGATORIOS = ['nombre', 'direccion', 'telefono', 'descripcion'];
-const ESTADOS = ['ACTIVO', 'INACTIVO'];
 
+const CAMPOS_EDITABLES = [
+    'nombre',
+    'direccion',
+    'ciudad',
+    'telefono',
+    'descripcion',
+    'imagen_url',
+    'latitud',
+    'longitud',
+    'estado'
+];
+
+const CAMPOS_OBLIGATORIOS = [
+    'nombre',
+    'direccion',
+    'ciudad',
+    'telefono',
+    'descripcion'
+];
 async function listar(req, res) {
     try {
         const { page, limit, offset, order } = leerPaginacion(req.query, CAMPOS_ORDENABLES, 'nombre');
 
         // El listado público muestra solo complejos activos.
         const where = { estado: 'ACTIVO' };
-        if (req.query.nombre) {
+
+        if (req.query.nombre) { 
             where.nombre = { [Op.iLike]: `%${req.query.nombre}%` };
+        }
+
+        if (req.query.ciudad) {
+            where.ciudad = {
+                [Op.iLike]: req.query.ciudad
+            };
         }
 
         const { rows, count } = await Complejo.findAndCountAll({ where, order, limit, offset });
@@ -86,15 +109,27 @@ async function obtener(req, res) {
 
 async function crear(req, res) {
     try {
-        const { nombre, direccion, telefono, descripcion, imagen_url, latitud, longitud } = req.body;
+        const {
+            nombre,
+            direccion,
+            ciudad,
+            telefono,
+            descripcion,
+            imagen_url,
+            latitud,
+            longitud
+        } = req.body;
 
-        if (!nombre || !direccion || !telefono || !descripcion) {
-            return res.status(400).json({ error: 'Faltan campos obligatorios: nombre, direccion, telefono y descripcion' });
+        if (!nombre || !direccion || !ciudad || !telefono || !descripcion) {
+            return res.status(400).json({
+                error: 'Faltan campos obligatorios: nombre, direccion, ciudad, telefono y descripcion'
+            });
         }
 
         const complejo = await Complejo.create({
             nombre,
             direccion,
+            ciudad,
             telefono,
             descripcion,
             imagen_url: imagen_url ?? null,

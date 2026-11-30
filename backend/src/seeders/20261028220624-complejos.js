@@ -6,6 +6,7 @@ module.exports = {
       {
         nombre: 'Complejo Deportivo Norte',
         direccion: 'Av. Alem 1200',
+        ciudad: 'Bahia Blanca',
         telefono: '2914000001',
         descripcion: 'Complejo deportivo con canchas para alquiler',
         imagen_url: null,
@@ -16,6 +17,7 @@ module.exports = {
       {
         nombre: 'Complejo Deportivo Sur',
         direccion: 'Av. Independencia 850',
+        ciudad: 'Bahia Blanca',
         telefono: '2914000002',
         descripcion: 'Complejo deportivo para fútbol recreativo',
         imagen_url: null,
@@ -26,6 +28,7 @@ module.exports = {
       {
         nombre: 'Complejo Deportivo Central',
         direccion: 'Calle San Martín 890',
+        ciudad: 'Bahia Blanca',
         telefono: '2914000003',
         descripcion: 'Complejo con instalaciones para actividades deportivas',
         imagen_url: null,

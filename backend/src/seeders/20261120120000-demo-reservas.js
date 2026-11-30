@@ -71,6 +71,7 @@ async up(queryInterface, Sequelize) {
         {
         nombre: 'COMPLEJO DEMO - RESERVAS MSII',
         direccion: 'Av. Demo 100',
+        ciudad: 'Bahia Blanca',
         telefono: '2914000099',
         descripcion: 'Complejo utilizado para demostraciones de reservas',
         imagen_url: null,
