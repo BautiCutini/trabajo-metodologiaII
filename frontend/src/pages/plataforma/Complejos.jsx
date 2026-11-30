@@ -113,7 +113,7 @@ function Complejos() {
                                 <tr key={complejo.id}>
                                     <td>
                                         <span className={styles.nombre}>{complejo.nombre}</span>
-                                        <span className={styles.secundario}>{complejo.direccion}</span>
+                                        <span className={styles.secundario}>{complejo.direccion} · {complejo.ciudad}</span>
                                     </td>
                                     <td>{complejo.telefono}</td>
                                     <td className={ubicado ? '' : styles.secundario}>

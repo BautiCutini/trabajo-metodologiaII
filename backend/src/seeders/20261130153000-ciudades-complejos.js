@@ -25,7 +25,6 @@ module.exports = {
             imagen_url: null,
             latitud: -38.0245,
             longitud: -57.5575,
-            ciudad: 'Mar del Plata',
             estado: 'ACTIVO'
             }
         ]);

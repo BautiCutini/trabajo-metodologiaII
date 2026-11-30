@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Building2, MapPin, Phone, Image, Navigation, AlertCircle } from 'lucide-react';
+import { Building2, MapPin, Landmark, Phone, Image, Navigation, AlertCircle } from 'lucide-react';
 import Input from '../../components/ui/Input';
 import Button from '../../components/ui/Button';
 import { crearComplejo, actualizarComplejo } from '../../services/complejo.service';
@@ -10,6 +10,8 @@ function datosIniciales(complejo) {
     return {
         nombre: complejo?.nombre ?? '',
         direccion: complejo?.direccion ?? '',
+        // Los complejos que quedaron con el valor por defecto de la migración se muestran vacíos
+        ciudad: complejo?.ciudad && complejo.ciudad !== 'Sin ciudad' ? complejo.ciudad : '',
         telefono: complejo?.telefono ?? '',
         descripcion: complejo?.descripcion ?? '',
         imagen_url: complejo?.imagen_url ?? '',
@@ -35,8 +37,8 @@ function validar(datos) {
     const errores = {};
 
     if (!datos.nombre.trim()) errores.nombre = 'Ingresá el nombre del complejo.';
-    if (!datos.ciudad.trim()) errores.ciudad = 'Ingresá la ciudad del complejo.' 
     if (!datos.direccion.trim()) errores.direccion = 'Ingresá la dirección.';
+        if (!datos.ciudad.trim()) errores.ciudad = 'Ingresá la ciudad.';
     if (!datos.telefono.trim()) errores.telefono = 'Ingresá un teléfono de contacto.';
     if (!datos.descripcion.trim()) errores.descripcion = 'Escribí una descripción breve.';
 
@@ -73,6 +75,7 @@ function FormularioComplejo({ complejo, onGuardado, onCancelar }) {
         const cuerpo = {
             nombre: datos.nombre.trim(),
             direccion: datos.direccion.trim(),
+            ciudad: datos.ciudad.trim(),
             telefono: datos.telefono.trim(),
             descripcion: datos.descripcion.trim(),
             imagen_url: datos.imagen_url.trim() || null,
@@ -114,14 +117,24 @@ function FormularioComplejo({ complejo, onGuardado, onCancelar }) {
                 error={errores.nombre}
             />
 
+            <Input
+                etiqueta="Dirección"
+                icono={<MapPin size={20} />}
+                name="direccion"
+                value={datos.direccion}
+                onChange={manejarCambio}
+                error={errores.direccion}
+            />
+
             <div className={styles.fila}>
                 <Input
-                    etiqueta="Dirección"
-                    icono={<MapPin size={20} />}
-                    name="direccion"
-                    value={datos.direccion}
+                    etiqueta="Ciudad"
+                    icono={<Landmark size={20} />}
+                    name="ciudad"
+                    placeholder="Bahía Blanca"
+                    value={datos.ciudad}
                     onChange={manejarCambio}
-                    error={errores.direccion}
+                    error={errores.ciudad}
                 />
                 <Input
                     etiqueta="Teléfono"
