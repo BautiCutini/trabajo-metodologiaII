@@ -16,6 +16,7 @@ import {
 
 import LayoutJugador from '../../components/jugador/LayoutJugador';
 import './pago.css';
+import { crearPago } from '../../services/pago.service';
 
 function Pago() {
     const navigate = useNavigate();
@@ -26,10 +27,52 @@ function Pago() {
     const complejo = datos.complejo || {};
     const cancha = datos.cancha || {};
     const fecha = datos.fecha || '';
-    const horario = datos.horario || '';
+    const horarioObjeto = datos.horario || {};
+    const horario = horarioObjeto.hora_inicio && horarioObjeto.hora_fin
+        ? `${horarioObjeto.hora_inicio.slice(0, 5)} - ${horarioObjeto.hora_fin.slice(0, 5)}`
+        : '';
     const precio = datos.precio || 0;
 
     const [metodoPago, setMetodoPago] = useState('mercado-pago');
+    const [registrandoPago, setRegistrandoPago] = useState(false);
+    const [creandoPago, setCreandoPago] = useState(false);
+    const [errorPago, setErrorPago] = useState('');
+    const [pagoRegistrado, setPagoRegistrado] = useState(null);
+
+
+
+    const registrarPago = async () => {
+        setRegistrandoPago(true);
+        setErrorPago('');
+
+        try {
+            const respuesta = await crearPago({
+                reserva_id: datos.reserva?.reserva?.id || datos.reserva?.id,
+                monto: precio,
+                metodo_pago:
+                    metodoPago === 'transferencia'
+                        ? 'TRANSFERENCIA'
+                        : 'MERCADOPAGO',
+            });
+
+            navigate('/reserva-confirmada', {
+                state: {
+                    complejo,
+                    cancha,
+                    fecha,
+                    horario: horario,
+                    precio,
+                    metodoPago,
+                    pago: respuesta,
+                },
+            });
+        } catch (error) {
+            setErrorPago(error.message || 'No se pudo registrar el pago.');
+        } finally {
+            setRegistrandoPago(false);
+        }
+    };
+
 
     return (
         <LayoutJugador>
@@ -173,25 +216,34 @@ function Pago() {
                     </section>
                 </div>
 
+               {/* Error del pago */}
+                {errorPago && (
+                    <p className="pago__error">
+                        {errorPago}
+                    </p>
+                )}
+                
+                {/* Pago registrado */}
+                {pagoRegistrado && (
+                    <div className="pago__mensaje">
+                        <p>Pago registrado correctamente.</p>
+                        <p>Estado: {pagoRegistrado.estado}</p>
+                    </div>
+                )}
+                
                 {/* Botón de pago */}
                 <button
                     type="button"
                     className="pago__confirmar"
-                    onClick={() => {
-                        navigate('/reserva-confirmada', {
-                            state: {
-                                complejo,
-                                cancha,
-                                fecha,
-                                horario,
-                                precio,
-                                metodoPago,
-                            },
-                        });
-                    }}
+                    disabled={registrandoPago || pagoRegistrado !== null}
+                    onClick={registrarPago}
                 >
                     <LockKeyhole />
-                    Pagar y confirmar reserva
+                    {registrandoPago
+                        ? 'Registrando pago...'
+                        : pagoRegistrado
+                            ? 'Pago registrado'
+                                        : 'Registrar pago'}
                 </button>
             </main>
         </LayoutJugador>

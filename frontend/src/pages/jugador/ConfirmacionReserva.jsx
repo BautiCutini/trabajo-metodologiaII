@@ -15,7 +15,10 @@ import {
 import LayoutJugador from '../../components/jugador/LayoutJugador';
 import './ConfirmacionReserva.css';
 import canchaMDQ from '../../assets/complejos/canchita-mdq/canchareservada.jpg';
-import { consultarDisponibilidad } from '../../services/reserva.service';
+import {
+    consultarDisponibilidad,
+    crearReserva,
+} from '../../services/reserva.service';
 
 function ConfirmacionReserva() {
     const navigate = useNavigate();
@@ -36,6 +39,8 @@ function ConfirmacionReserva() {
     const [horariosDisponibles, setHorariosDisponibles] = useState([]);
     const [cargandoHorarios, setCargandoHorarios] = useState(false);
     const [errorHorarios, setErrorHorarios] = useState('');
+    const [creandoReserva, setCreandoReserva] = useState(false);
+    const [errorReserva, setErrorReserva] = useState('');
 
     useEffect(() => {
         if (!cancha.id || !fechaSeleccionada) {
@@ -88,17 +93,37 @@ function ConfirmacionReserva() {
         navigate(-1);
     };
 
-    const confirmarReserva = () => {
-    navigate('/pago', {
-        state: {
-            complejo,
-            cancha,
-            fecha,
-            horario: horarioSeleccionado,
-            precio,
-        },
-    });
-};
+    const confirmarReserva = async () => {
+        setCreandoReserva(true);
+        setErrorReserva('');
+
+        try {
+            const respuesta = await crearReserva({
+                cancha_id: cancha.id,
+                horario_id: horarioSeleccionado,
+                fecha_turno: fechaSeleccionada,
+            });
+    
+            navigate('/pago', {
+                state: {
+                    complejo,
+                    cancha,
+                    fecha: fechaSeleccionada,
+                    horario: horariosDisponibles.find(
+                        (h) => h.id === horarioSeleccionado
+                    ),
+                    precio,
+                    reserva: respuesta,
+                },
+            });
+        } catch (error) {
+            setErrorReserva(
+                error.message || 'No se pudo crear la reserva.'
+            );
+        } finally {
+            setCreandoReserva(false);
+        }
+    };
 
     return (
         <LayoutJugador>
@@ -204,18 +229,16 @@ function ConfirmacionReserva() {
                                                 key={horario.id || horario.hora_inicio}
                                                 type="button"
                                                 className={`confirmacion__horario ${
-                                                    horarioSeleccionado === horario.hora_inicio
+                                                    horarioSeleccionado === horario.id
                                                         ? 'confirmacion__horario--activo'
                                                         : ''
                                                 }`}
-                                                onClick={() =>
-                                                    setHorarioSeleccionado(horario.hora_inicio)
-                                                }
+                                                onClick={() => setHorarioSeleccionado(horario.id)}
                                             >
                                                 <Clock />
                                                 <strong>{hora}</strong>
 
-                                                {horarioSeleccionado === horario.hora_inicio && (
+                                                {horarioSeleccionado === horario.id && (
                                                     <CheckCircle />
                                                 )}
                                             </button>
@@ -237,15 +260,28 @@ function ConfirmacionReserva() {
                         </strong>
                     </div>
                 </article>
+                
+                {/* Error al crear la reserva */}
+                {errorReserva && (
+                    <p className="confirmacion__error">
+                        {errorReserva}
+                    </p>
+                )}
+
                 {/* Confirmar */}
                 <button
                     type="button"
                     className="confirmacion__confirmar"
-                    disabled={!fechaSeleccionada || !horarioSeleccionado}
+                    disabled={
+                        !fechaSeleccionada ||
+                        !horarioSeleccionado ||
+                        cargandoHorarios ||
+                        creandoReserva
+                    }
                     onClick={confirmarReserva}
                 >
                     <CalendarDays />
-                    Confirmar reserva
+                    {creandoReserva ? 'Creando reserva...' : 'Confirmar reserva'}
                 </button>
 
             </section>

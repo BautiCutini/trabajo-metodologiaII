@@ -19,6 +19,7 @@ function ReservaConfirmada() {
     const location = useLocation();
 
     const datos = location.state || {};
+    const reservaId = datos.pago?.reserva_id || datos.pago?.reserva?.id;
 
     const complejo = datos.complejo || {};
     const cancha = datos.cancha || {};
@@ -26,6 +27,7 @@ function ReservaConfirmada() {
     const horario = datos.horario || '';
     const precio = datos.precio || 0;
     const metodoPago = datos.metodoPago || '';
+    const estadoPago = datos.pago?.estado || 'PENDIENTE';
 
     const metodos = {
         'mercado-pago': 'Mercado Pago',
@@ -36,14 +38,20 @@ function ReservaConfirmada() {
     return (
         <LayoutJugador>
             <main className="reserva-confirmada">
-                {/* Éxito */}
+                {/* Resultado de la reserva */}
                 <section className="reserva-confirmada__header">
                     <CheckCircle className="reserva-confirmada__icono" />
 
-                    <h1>¡Reserva confirmada!</h1>
+                    <h1>
+                        {estadoPago === 'CONFIRMADO'
+                            ? '¡Reserva confirmada!'
+                            : '¡Reserva realizada!'}
+                    </h1>
 
                     <p>
-                        Tu reserva se ha realizado con éxito.
+                        {estadoPago === 'CONFIRMADO'
+                            ? 'Tu pago fue confirmado y tu reserva está asegurada.'
+                            : 'Tu reserva fue registrada. El pago está pendiente de confirmación.'}
                     </p>
                 </section>
 
@@ -52,11 +60,11 @@ function ReservaConfirmada() {
                     <div className="reserva-confirmada__datos">
                         <div className="reserva-confirmada__titulo">
                             <Ticket />
-                            <h2>Reserva #PIC-000001</h2>
+                            <h2>Reserva #{reservaId || '—'}</h2>
 
                             <span className="reserva-confirmada__estado">
                                 <CheckCircle />
-                                Pagada
+                                {estadoPago === 'CONFIRMADO' ? 'Pagada' : 'Pendiente'}
                             </span>
                         </div>
 
@@ -106,7 +114,7 @@ function ReservaConfirmada() {
 
                         <div className="reserva-confirmada__dato reserva-confirmada__dato--precio">
                             <Coins />
-                            <span>Importe pagado</span>
+                            <span>Importe de la reserva</span>
                             <strong>
                                 ${precio.toLocaleString('es-AR')}
                             </strong>
@@ -121,7 +129,7 @@ function ReservaConfirmada() {
                             <CheckCircle />
                         </div>
 
-                        <strong>#PIC-000001</strong>
+                        <strong>#PIC-{reservaId || '—'}</strong>
 
                         <p>Guardá este número como referencia.</p>
                     </aside>
