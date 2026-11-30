@@ -14,6 +14,10 @@ const Complejo = (Sequelize) => {
                 type: DataTypes.STRING,
                 allowNull: false
             },
+            ciudad: {
+                type: DataTypes.STRING,
+                allowNull: false
+            },
         telefono: {
                 type: DataTypes.STRING,
                 allowNull: false

@@ -1,0 +1,312 @@
+.pago {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 32px;
+    color: #ffffff;
+}
+
+.pago__volver {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid #26734D;
+    border-radius: 10px;
+    background: transparent;
+    color: #B8C8BE;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.pago__volver:hover {
+    background: #19392E;
+    color: #ffffff;
+}
+
+.pago__header {
+    margin: 30px 0;
+}
+
+.pago__header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.pago__header h1 span {
+    color: #C8FF43;
+}
+
+.pago__header p {
+    color: #B8C8BE;
+}
+
+.pago__contenido {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.pago__metodos,
+.pago__cupon,
+.pago__resumen {
+    background: #0B1712;
+    border: 1px solid #26734D;
+    border-radius: 18px;
+    padding: 24px;
+}
+
+.pago__metodos h2,
+.pago__cupon h2,
+.pago__resumen h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+    margin-bottom: 24px;
+    color: #ffffff;
+}
+
+.pago__metodos h2 svg,
+.pago__cupon h2 svg,
+.pago__resumen h2 svg {
+    color: #C8FF43;
+}
+
+.pago__metodo {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    margin-bottom: 14px;
+    border: 1px solid #26734D;
+    border-radius: 14px;
+    background: #0B1712;
+    color: #ffffff;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.pago__metodo > svg:first-child {
+    width: 28px;
+    height: 28px;
+    color: #B8C8BE;
+    flex-shrink: 0;
+}
+
+.pago__metodo > div {
+    flex: 1;
+}
+
+.pago__metodo strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+
+.pago__metodo p {
+    margin: 0;
+    color: #B8C8BE;
+    font-size: 14px;
+}
+
+.pago__metodo--activo {
+    border: 2px solid #C8FF43;
+    background: #19392E;
+    box-shadow: 0 0 12px rgba(200, 255, 67, 0.12);
+}
+
+.pago__metodo--activo > svg {
+    color: #C8FF43;
+}
+
+.pago__cupon {
+    margin-top: 24px;
+}
+
+.pago__cupon-form {
+    display: flex;
+    gap: 12px;
+}
+
+.pago__cupon-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    background: #0B1712;
+    border: 1px solid #26734D;
+    border-radius: 10px;
+    color: #ffffff;
+    outline: none;
+}
+
+.pago__cupon-form input:focus {
+    border-color: #C8FF43;
+}
+
+.pago__cupon-form button {
+    padding: 12px 20px;
+    border: 1px solid #C8FF43;
+    border-radius: 10px;
+    background: #19392E;
+    color: #ffffff;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.pago__cupon-form button:hover {
+    background: #26734D;
+}
+
+.pago__resumen {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+}
+
+.pago__complejo {
+    padding: 18px;
+    margin-bottom: 18px;
+    border: 1px solid #19392E;
+    border-radius: 14px;
+    background: #19392E;
+}
+
+.pago__complejo-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pago__complejo-info strong {
+    font-size: 18px;
+}
+
+.pago__complejo-info span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #B8C8BE;
+}
+
+.pago__complejo-info svg {
+    width: 18px;
+    color: #C8FF43;
+}
+
+.pago__dato {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid #19392E;
+}
+
+.pago__dato svg {
+    color: #C8FF43;
+    width: 20px;
+    flex-shrink: 0;
+}
+
+.pago__dato span {
+    color: #B8C8BE;
+    flex: 1;
+}
+
+.pago__dato strong {
+    text-align: right;
+}
+
+.pago__total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    margin-top: 24px;
+    border: 2px solid #C8FF43;
+    border-radius: 14px;
+    background: #19392E;
+}
+
+.pago__total span {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.pago__total strong {
+    font-size: 26px;
+}
+
+.pago__confirmar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+    margin-top: 32px;
+    border: none;
+    border-radius: 14px;
+    background: #C8FF43;
+    color: #0B1712;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.pago__confirmar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(200, 255, 67, 0.2);
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .pago__contenido {
+        grid-template-columns: 1fr;
+    }
+
+    .pago__resumen {
+        grid-column: auto;
+        grid-row: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .pago {
+        padding: 20px 14px;
+    }
+
+    .pago__header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+    .pago__metodos,
+    .pago__cupon,
+    .pago__resumen {
+        padding: 18px;
+    }
+
+    .pago__metodo {
+        padding: 14px;
+    }
+
+    .pago__cupon-form {
+        flex-direction: column;
+    }
+
+    .pago__cupon-form button {
+        width: 100%;
+    }
+
+    .pago__total strong {
+        font-size: 22px;
+    }
+}
