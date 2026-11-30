@@ -1,0 +1,406 @@
+
+/* =========================
+   CONFIRMACION DE RESERVA
+========================= */
+
+.confirmacion {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px;
+    color: #FFFFFF;
+}
+
+/* Volver */
+
+.confirmacion__volver {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    padding: 10px 15px;
+    color: #B8C8BE;
+    background: transparent;
+    border: 1px solid #26734D;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.confirmacion__volver:hover {
+    color: #C8FF43;
+    border-color: #C8FF43;
+}
+
+/* Encabezado */
+
+.confirmacion__encabezado {
+    margin-bottom: 30px;
+}
+
+.confirmacion__encabezado h1 {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #FFFFFF !important;
+}
+
+.confirmacion__decoracion {
+    color: #C8FF43 !important;
+}
+
+/* Complejo */
+
+.confirmacion__complejo {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 20px;
+    margin-bottom: 25px;
+    background: rgba(11, 23, 18, 0.9);
+    border: 1px solid #C8FF43;
+    border-radius: 18px;
+    box-shadow:
+        0 0 5px #C8FF43,
+        0 0 15px rgba(200, 255, 67, 0.25);
+}
+
+.confirmacion__complejo-imagen {
+    width: 250px;
+    min-width: 250px;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.confirmacion__complejo-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.confirmacion__complejo-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.confirmacion__complejo-info h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #FFFFFF !important;
+}
+
+.confirmacion__complejo-info p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: #B8C8BE !important;
+}
+
+.confirmacion__complejo-info p svg {
+    color: #C8FF43 !important;
+}
+
+.confirmacion__rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.confirmacion__rating svg {
+    color: #FFD700;
+    fill: #FFD700;
+}
+
+.confirmacion__rating span {
+    color: #B8C8BE !important;
+}
+
+/* Detalles */
+
+.confirmacion__detalles {
+    padding: 25px;
+    background: rgba(11, 23, 18, 0.9);
+    border: 1px solid #26734D;
+    border-radius: 18px;
+    box-shadow:
+        0 0 5px #26734D,
+        0 0 15px rgba(38, 115, 77, 0.2);
+}
+
+.confirmacion__detalles > h2 {
+    margin: 0 0 25px;
+    font-size: 1.5rem;
+    color: #FFFFFF !important;
+}
+
+/* Datos */
+
+.confirmacion__dato {
+    display: grid;
+    grid-template-columns: 35px 120px 1fr;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(38, 115, 77, 0.6);
+}
+
+.confirmacion__dato svg {
+    color: #C8FF43 !important;
+}
+
+.confirmacion__dato span {
+    color: #B8C8BE !important;
+}
+
+.confirmacion__dato strong {
+    font-weight: 600;
+    color: #FFFFFF !important;
+}
+
+/* Imagen de la cancha */
+
+.confirmacion__cancha-imagen {
+    width: 100%;
+    max-width: 500px;
+    margin: 20px 0;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid #26734D;
+}
+
+.confirmacion__cancha-imagen img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+/* Horarios */
+
+.confirmacion__horarios {
+    padding: 25px 0;
+    border-bottom: 1px solid rgba(38, 115, 77, 0.6);
+}
+
+.confirmacion__horarios h3 {
+    margin: 0 0 10px;
+    font-size: 1.3rem;
+    color: #FFFFFF !important;
+}
+
+.confirmacion__horarios > p {
+    margin: 0 0 20px;
+    color: #B8C8BE !important;
+}
+
+.confirmacion__horarios-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.confirmacion__horario {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 20px;
+    color: #FFFFFF !important;
+    background: rgba(11, 23, 18, 0.9);
+    border: 1px solid #26734D;
+    border-radius: 14px;
+    transition: all 0.3s ease;
+}
+
+.confirmacion__horario svg {
+    color: #C8FF43 !important;
+}
+
+.confirmacion__horario strong {
+    font-size: 1.1rem;
+    color: #FFFFFF !important;
+}
+
+.confirmacion__horario--activo {
+    border: 2px solid #C8FF43;
+    background: rgba(38, 115, 77, 0.25);
+    box-shadow:
+        0 0 8px rgba(200, 255, 67, 0.5),
+        inset 0 0 10px rgba(200, 255, 67, 0.08);
+}
+
+button.confirmacion__horario {
+    width: 100%;
+    cursor: pointer;
+    text-align: left;
+}
+
+button.confirmacion__horario:hover {
+    border-color: #C8FF43;
+    transform: translateY(-2px);
+}
+
+.confirmacion__horario svg:last-child {
+    margin-left: auto;
+}
+
+/* Calendario / fecha */
+
+.confirmacion input[type="date"] {
+    color: #FFFFFF !important;
+    background-color: #19392E !important;
+    border: 1px solid #26734D;
+    border-radius: 10px;
+    padding: 10px 12px;
+    color-scheme: dark;
+}
+
+.confirmacion input[type="date"]:focus {
+    outline: none;
+    border-color: #C8FF43;
+    box-shadow: 0 0 8px rgba(200, 255, 67, 0.3);
+}
+
+.confirmacion input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+/* Precio */
+
+.confirmacion__precio {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 25px;
+    color: #FFFFFF !important;
+}
+
+.confirmacion__precio div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.confirmacion__precio svg {
+    color: #C8FF43 !important;
+}
+
+.confirmacion__precio strong {
+    font-size: 1.8rem;
+    color: #FFFFFF !important;
+}
+
+/* Botón confirmar */
+
+.confirmacion__confirmar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: 25px;
+    padding: 20px;
+    color: #0B1712;
+    font-size: 1.15rem;
+    font-weight: 700;
+    background: #C8FF43;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow:
+        0 0 10px rgba(200, 255, 67, 0.5),
+        0 0 25px rgba(200, 255, 67, 0.2);
+}
+
+.confirmacion__confirmar:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 0 15px #C8FF43,
+        0 0 35px rgba(200, 255, 67, 0.4);
+}
+
+.confirmacion__confirmar:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+    .confirmacion {
+        padding: 15px;
+    }
+
+    .confirmacion__encabezado h1 {
+        font-size: 1.6rem;
+    }
+
+    .confirmacion__complejo {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .confirmacion__complejo-imagen {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .confirmacion__detalles {
+        padding: 20px;
+    }
+
+    .confirmacion__dato {
+        grid-template-columns: 30px 90px 1fr;
+        gap: 10px;
+    }
+
+    .confirmacion__precio strong {
+        font-size: 1.5rem;
+    }
+
+    .confirmacion__confirmar {
+        padding: 17px;
+    }
+
+    .confirmacion__cancha-imagen {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .confirmacion__dato {
+        grid-template-columns: 25px 75px 1fr;
+        gap: 8px;
+        font-size: 0.9rem;
+    }
+
+    .confirmacion__detalles > h2 {
+        font-size: 1.25rem;
+    }
+
+    .confirmacion__horarios h3 {
+        font-size: 1.1rem;
+    }
+
+    .confirmacion__precio {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .confirmacion__precio strong {
+        align-self: flex-end;
+    }
+}

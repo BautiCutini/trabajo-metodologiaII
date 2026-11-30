@@ -9,6 +9,10 @@ import Reservas from '../pages/jugador/Reservas';
 import LayoutPanel from '../components/panel/LayoutPanel';
 import Usuarios from '../pages/plataforma/Usuarios';
 import Complejos from '../pages/plataforma/Complejos';
+import Complejo from '../pages/jugador/complejo';
+import ConfirmacionReserva from '../pages/jugador/ConfirmacionReserva';
+import Pago from '../pages/jugador/pago';
+import ReservaConfirmada from '../pages/jugador/reservaConfirmada';
 
 function AppRoutes() {
     return (
@@ -24,6 +28,9 @@ function AppRoutes() {
                 <Route path="/perfil" element={<Perfil />} />
                 <Route path="/mapa" element={<Mapa />} />
                 <Route path="/reservar" element={<Reservas />} />
+                <Route path="/confirmacion-reserva" element={<ConfirmacionReserva />} />
+                <Route path="/pago" element={<Pago />} />
+                <Route path="/reserva-confirmada" element={<ReservaConfirmada />} />
             </Route>
 
             {/* Administrador de la plataforma */}
@@ -34,6 +41,9 @@ function AppRoutes() {
                 </Route>
             </Route>
 
+            
+            <Route path="/complejo" element={<Complejo />} />
+            
             <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
     );

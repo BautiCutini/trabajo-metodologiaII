@@ -1,0 +1,293 @@
+.reserva-confirmada {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px;
+    color: #ffffff;
+}
+
+/* Header de éxito */
+
+.reserva-confirmada__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.reserva-confirmada__icono {
+    width: 90px;
+    height: 90px;
+    color: #C8FF43;
+    stroke-width: 2;
+    margin-bottom: 16px;
+}
+
+.reserva-confirmada__header h1 {
+    color: #ffffff !important;
+    font-size: 36px;
+    margin: 0 0 12px;
+}
+
+.reserva-confirmada__header p {
+    color: #B8C8BE;
+    font-size: 18px;
+    margin: 0;
+}
+
+/* Comprobante principal */
+
+.reserva-confirmada__comprobante {
+    display: grid;
+    grid-template-columns: 1.6fr 0.8fr;
+    gap: 32px;
+    align-items: center;
+    padding: 32px;
+    background: #0B1712;
+    border: 1px solid #26734D;
+    border-radius: 20px;
+}
+
+/* Datos */
+
+.reserva-confirmada__datos {
+    width: 100%;
+}
+
+.reserva-confirmada__titulo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.reserva-confirmada__titulo > svg {
+    width: 48px;
+    height: 48px;
+    padding: 10px;
+    color: #C8FF43;
+    background: #19392E;
+    border-radius: 12px;
+}
+
+.reserva-confirmada__titulo h2 {
+    color: #ffffff !important;
+    font-size: 22px;
+    margin: 0;
+}
+
+.reserva-confirmada__estado {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid #C8FF43;
+    border-radius: 30px;
+    color: #C8FF43;
+    font-weight: 600;
+    margin-left: auto;
+}
+
+.reserva-confirmada__estado svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Filas de información */
+
+.reserva-confirmada__dato {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid #19392E;
+}
+
+.reserva-confirmada__dato > svg {
+    width: 22px;
+    height: 22px;
+    color: #C8FF43;
+    flex-shrink: 0;
+}
+
+.reserva-confirmada__dato span {
+    flex: 1;
+    color: #B8C8BE;
+    font-size: 16px;
+}
+
+.reserva-confirmada__dato strong {
+    color: #ffffff;
+    font-size: 16px;
+    text-align: right;
+}
+
+.reserva-confirmada__dato--precio strong {
+    color: #C8FF43;
+    font-size: 26px;
+}
+
+/* Ticket */
+
+.reserva-confirmada__ticket {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 16px;
+    min-height: 300px;
+    padding: 28px;
+    background: #19392E;
+    border: 1px solid #26734D;
+    border-radius: 18px;
+}
+
+.reserva-confirmada__ticket h3 {
+    color: #ffffff !important;
+    font-size: 22px;
+    margin: 0;
+}
+
+.reserva-confirmada__ticket-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 120px;
+    background: #0B1712;
+    border: 2px solid #C8FF43;
+    border-radius: 18px;
+}
+
+.reserva-confirmada__ticket-icono svg {
+    width: 70px;
+    height: 70px;
+    color: #C8FF43;
+}
+
+.reserva-confirmada__ticket strong {
+    color: #ffffff;
+    font-size: 20px;
+}
+
+.reserva-confirmada__ticket p {
+    color: #B8C8BE;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Botones */
+
+.reserva-confirmada__acciones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.reserva-confirmada__acciones button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.reserva-confirmada__acciones button svg {
+    width: 24px;
+    height: 24px;
+}
+
+.reserva-confirmada__inicio {
+    background: transparent;
+    border: 1px solid #B8C8BE;
+    color: #ffffff;
+}
+
+.reserva-confirmada__inicio:hover {
+    background: #19392E;
+}
+
+.reserva-confirmada__reservas {
+    background: #C8FF43;
+    border: 1px solid #C8FF43;
+    color: #0B1712;
+}
+
+.reserva-confirmada__reservas:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(200, 255, 67, 0.2);
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .reserva-confirmada__comprobante {
+        grid-template-columns: 1fr;
+    }
+
+    .reserva-confirmada__ticket {
+        min-height: 250px;
+    }
+}
+
+@media (max-width: 600px) {
+    .reserva-confirmada {
+        padding: 20px 14px;
+    }
+
+    .reserva-confirmada__header h1 {
+        font-size: 28px;
+    }
+
+    .reserva-confirmada__icono {
+        width: 70px;
+        height: 70px;
+    }
+
+    .reserva-confirmada__comprobante {
+        padding: 20px;
+    }
+
+    .reserva-confirmada__titulo h2 {
+        font-size: 18px;
+    }
+
+    .reserva-confirmada__estado {
+        margin-left: 0;
+    }
+
+    .reserva-confirmada__dato {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .reserva-confirmada__dato span {
+        font-size: 14px;
+    }
+
+    .reserva-confirmada__dato strong {
+        font-size: 14px;
+    }
+
+    .reserva-confirmada__dato--precio strong {
+        font-size: 22px;
+    }
+
+    .reserva-confirmada__acciones {
+        grid-template-columns: 1fr;
+    }
+
+    .reserva-confirmada__acciones button {
+        padding: 16px;
+        font-size: 16px;
+    }
+}
