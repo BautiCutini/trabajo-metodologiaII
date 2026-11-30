@@ -24,6 +24,9 @@ const CAMPOS_OBLIGATORIOS = [
     'telefono',
     'descripcion'
 ];
+
+const ESTADOS = ['ACTIVO', 'INACTIVO'];
+
 async function listar(req, res) {
     try {
         const { page, limit, offset, order } = leerPaginacion(req.query, CAMPOS_ORDENABLES, 'nombre');
