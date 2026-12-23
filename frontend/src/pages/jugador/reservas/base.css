@@ -1,0 +1,21 @@
+/* Base de la página de reservas */
+
+.reservas {
+    position: relative;
+    z-index: 1;
+
+    /* Extender el fondo hasta los bordes del contenido */
+    min-height: 100vh;
+    margin: -32px -44px;
+    padding: 32px 44px;
+
+    box-sizing: border-box;
+
+    background:
+        linear-gradient(
+            rgba(5, 20, 13, 0.15),
+            rgba(5, 20, 13, 0.30)
+        ),
+        url("/images/fondo-reservas.png") center / cover no-repeat;
+}
+

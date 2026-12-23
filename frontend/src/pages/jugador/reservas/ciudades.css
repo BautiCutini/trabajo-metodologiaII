@@ -1,0 +1,170 @@
+/* Selector desplegable de ciudades */
+
+/* ============================= */
+/* SELECTOR DE CIUDAD */
+/* ============================= */
+
+.reservas__selector-ciudad-contenedor {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.reservas__selector-ciudad-contenedor .reservas__selector-ciudad {
+    width: 100%;
+}
+
+/* Desplegable */
+
+.reservas__dropdown-ciudad {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 100%;
+    z-index: 50;
+
+    padding: 12px;
+    background: rgba(11, 23, 18, 0.97);
+    border: 1px solid #C8FF43;
+    border-radius: 14px;
+
+    box-shadow:
+        0 0 5px #C8FF43,
+        0 0 12px rgba(185, 255, 40, 0.9),
+        0 0 25px rgba(120, 255, 0, 0.35);
+
+    backdrop-filter: blur(15px);
+}
+
+/* Buscador */
+
+.reservas__buscador-ciudad {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 16px;
+    margin-bottom: 12px;
+
+    border: 1px solid rgba(200, 255, 67, 0.65);
+    border-radius: 30px;
+    background: rgba(0, 0, 0, 0.25);
+
+    color: #C8FF43;
+}
+
+.reservas__buscador-ciudad svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.reservas__buscador-ciudad input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.reservas__buscador-ciudad input::placeholder {
+    color: #B8C8BE;
+}
+
+/* Lista */
+
+.reservas__lista-ciudades {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    max-height: 260px;
+    overflow-y: auto;
+
+    padding-right: 4px;
+}
+
+/* Scroll */
+
+.reservas__lista-ciudades::-webkit-scrollbar {
+    width: 6px;
+}
+
+.reservas__lista-ciudades::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+}
+
+.reservas__lista-ciudades::-webkit-scrollbar-thumb {
+    background: #C8FF43;
+    border-radius: 10px;
+}
+
+/* Opciones */
+
+.reservas__opcion-ciudad {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 12px 14px;
+
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 15px;
+    text-align: left;
+
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.reservas__opcion-ciudad svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+
+    color: #C8FF43;
+}
+
+.reservas__opcion-ciudad span {
+    flex: 1;
+}
+
+.reservas__opcion-ciudad:hover {
+    background: rgba(185, 255, 40, 0.12);
+}
+
+/* Ciudad seleccionada */
+
+.reservas__opcion-ciudad--activa {
+    background: rgba(185, 255, 40, 0.18);
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.reservas__opcion-ciudad--activa:hover {
+    background: rgba(185, 255, 40, 0.25);
+}
+
+/* Sin resultados */
+
+.reservas__ciudades-sin-resultados {
+    padding: 16px;
+    margin: 0;
+
+    color: #B8C8BE;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Flecha */
+
+

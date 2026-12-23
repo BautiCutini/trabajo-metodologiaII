@@ -1,0 +1,325 @@
+/* Resultados y tarjetas de complejos */
+
+/* ============================= */
+/* RESULTADOS - COMPLEJOS */
+/* ============================= */
+
+.reservas__resultados {
+    width: 100%;
+    margin-top: 28px;
+}
+
+.reservas__resultados-titulo {
+    margin: 0 0 20px;
+    color: #FFFFFF;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.reservas__lista-complejos {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Tarjeta horizontal */
+
+.reservas__card-complejo {
+    display: grid;
+    grid-template-columns: 230px minmax(220px, 1.3fr) minmax(220px, 1fr) 160px 180px;
+    align-items: center;
+
+    min-height: 145px;
+    width: 100%;
+
+    background: rgba(5, 22, 15, 0.85);
+    border: 1px solid rgba(200, 255, 67, 0.75);
+    border-radius: 20px;
+    overflow: hidden;
+
+    box-shadow:
+        0 0 5px rgba(200, 255, 67, 0.45),
+        0 0 12px rgba(185, 255, 40, 0.25);
+
+    transition: box-shadow 0.25s, border-color 0.25s;
+}
+
+.reservas__card-complejo:hover {
+    border-color: #C8FF43;
+
+    box-shadow:
+        0 0 6px #C8FF43,
+        0 0 15px rgba(185, 255, 40, 0.5),
+        0 0 25px rgba(120, 255, 0, 0.2);
+}
+
+/* Imagen */
+
+.reservas__card-imagen {
+    position: relative;
+    height: 100%;
+    min-height: 145px;
+    overflow: hidden;
+}
+
+.reservas__card-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.reservas__imagen-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+    min-height: 145px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(38, 115, 77, 0.6),
+            rgba(11, 23, 18, 0.95)
+        );
+
+    color: #C8FF43;
+}
+
+.reservas__imagen-placeholder svg {
+    width: 48px;
+    height: 48px;
+}
+
+/* Favoritos */
+
+.reservas__favorito {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    background: rgba(11, 23, 18, 0.85);
+    border: 1px solid #C8FF43;
+    border-radius: 12px;
+
+    color: #C8FF43;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.reservas__favorito:hover {
+    background: rgba(200, 255, 67, 0.2);
+    transform: scale(1.05);
+}
+
+.reservas__favorito svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* Información */
+
+.reservas__card-informacion {
+    padding: 18px 24px;
+    min-width: 0;
+}
+
+.reservas__card-informacion h3 {
+    margin: 0 0 12px;
+
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.reservas__card-ubicacion,
+.reservas__card-rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin: 8px 0;
+
+    color: #B8C8BE;
+    font-size: 14px;
+}
+
+.reservas__card-ubicacion svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    color: #C8FF43;
+}
+
+.reservas__card-rating svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+
+    color: #C8FF43;
+    fill: #C8FF43;
+}
+
+/* Tipos de cancha */
+
+.reservas__card-tipos {
+    padding: 18px 20px;
+    min-width: 0;
+}
+
+.reservas__card-tipos h4 {
+    margin: 0 0 14px;
+
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.reservas__card-tipos-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.reservas__tipo-etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 9px 12px;
+
+    border: 1px solid rgba(200, 255, 67, 0.7);
+    border-radius: 30px;
+
+    background: rgba(11, 23, 18, 0.6);
+    color: #FFFFFF;
+
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.reservas__tipo-etiqueta svg {
+    width: 17px;
+    height: 17px;
+    color: #C8FF43;
+}
+
+/* Horarios */
+
+.reservas__card-horario {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    padding: 18px;
+    border-left: 1px solid rgba(200, 255, 67, 0.45);
+}
+
+.reservas__card-horario span {
+    color: #B8C8BE;
+    font-size: 14px;
+}
+
+.reservas__card-horario p {
+    margin: 0;
+
+    color: #C8FF43;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Botón Ver complejo */
+
+.reservas__ver-complejo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin: 18px;
+    padding: 14px 18px;
+
+    border: 1px solid #C8FF43;
+    border-radius: 14px;
+
+    background: #C8FF43;
+    color: #0B1712;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.reservas__ver-complejo:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 8px #C8FF43,
+        0 0 18px rgba(185, 255, 40, 0.4);
+}
+
+.reservas__ver-complejo svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Responsive */
+
+@media (max-width: 1200px) {
+    .reservas__card-complejo {
+        grid-template-columns: 200px minmax(180px, 1fr) minmax(180px, 1fr);
+    }
+
+    .reservas__card-horario {
+        border-left: none;
+        padding-top: 0;
+    }
+
+    .reservas__ver-complejo {
+        grid-column: 3;
+        margin-top: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .reservas__card-complejo {
+        grid-template-columns: 1fr;
+    }
+
+    .reservas__card-imagen {
+        height: 200px;
+    }
+
+    .reservas__card-informacion,
+    .reservas__card-tipos,
+    .reservas__card-horario {
+        padding: 16px;
+    }
+
+    .reservas__card-horario {
+        border-left: none;
+        border-top: 1px solid rgba(200, 255, 67, 0.35);
+    }
+
+    .reservas__ver-complejo {
+        grid-column: auto;
+        margin: 0 16px 16px;
+    }
+}
+
+.reservas__resultados-titulo span {
+    color: #C8FF43;
+}

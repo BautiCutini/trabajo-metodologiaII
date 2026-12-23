@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 
 import LayoutJugador from '../../components/jugador/LayoutJugador';
-import './reservas.css';
+import './reservas/reservas.css';
 import { listarComplejos } from '../../services/complejo.service';
 
 function Reservas() {

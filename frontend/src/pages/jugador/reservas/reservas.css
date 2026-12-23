@@ -1,0 +1,20 @@
+/* Base de la página */
+@import './base.css';
+
+/* Tipografía y textos */
+@import './textos.css';
+
+/* Contenedores y estructura */
+@import './estructura.css';
+
+/* Buscador y filtros */
+@import './filtros.css';
+
+/* Modal de filtros */
+@import './modal.css';
+
+/* Selector de ciudades */
+@import './ciudades.css';
+
+/* Resultados y complejos */
+@import './complejos.css';
