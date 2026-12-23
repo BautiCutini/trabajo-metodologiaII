@@ -1,0 +1,247 @@
+/* ========================================
+EFECTOS DE ACCESOS RÁPIDOS
+======================================== */
+
+/* Sombra y transición del acceso principal */
+
+.accesos-rapidos__principal {
+    box-shadow: var(--glow-lime);
+    transition: transform var(--transition-fast),
+                box-shadow var(--transition-normal);
+}
+
+/* Movimiento y brillo al pasar el cursor */
+
+.accesos-rapidos__principal:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(185, 231, 105, 0.45);
+}
+
+/* Transición de accesos secundarios */
+
+.accesos-rapidos__secundario {
+    transition: all var(--transition-normal);
+}
+
+/* Interacción de accesos secundarios */
+
+.accesos-rapidos__secundario:hover {
+    background: rgba(15, 65, 38, 0.9);
+    border-color: #B9E769;
+    transform: translateY(-3px);
+}
+
+/* ========================================
+EFECTOS DE LA PRÓXIMA RESERVA
+======================================== */
+
+/* Sombra y transición de la tarjeta */
+
+.proxima-reserva__contenido {
+    box-shadow: 0 0 12px rgba(185, 231, 105, 0.10);
+    transition: all var(--transition-normal);
+}
+
+/* Interacción de la tarjeta */
+
+.proxima-reserva__contenido:hover {
+    border-color: #B9E769;
+    box-shadow: 0 0 18px rgba(185, 231, 105, 0.18);
+}
+
+/* ========================================
+EFECTOS DE LAS TARJETAS DE CANCHAS
+======================================== */
+
+/* Transición de las tarjetas */
+
+.cancha-card {
+    box-shadow: var(--shadow-card);
+    transition:
+        transform var(--transition-normal),
+        border-color var(--transition-normal);
+}
+
+/* Movimiento de la tarjeta */
+
+.cancha-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-secondary);
+}
+
+/* Transición de la imagen */
+
+.cancha-card__imagen {
+    transition: transform var(--transition-slow);
+}
+
+/* Zoom de la imagen al pasar el cursor */
+
+.cancha-card:hover .cancha-card__imagen {
+    transform: scale(1.05);
+}
+
+/* Transición del botón */
+
+.cancha-card__boton {
+    transition: box-shadow var(--transition-normal);
+}
+
+/* Brillo del botón */
+
+.cancha-card__boton:hover {
+    box-shadow: var(--glow-lime);
+}
+
+/* ========================================
+EFECTOS DE ACTIVIDAD RECIENTE
+======================================== */
+
+.actividad-reciente {
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(12px);
+}
+
+/* ========================================
+EFECTOS DE NAVEGACIÓN
+======================================== */
+
+/* Transición de los enlaces del sidebar */
+
+.sidebar__link {
+    transition: all var(--transition-normal);
+}
+
+/* Interacción de los enlaces */
+
+.sidebar__link:hover {
+    color: var(--color-secondary);
+    background: var(--color-hover);
+}
+
+/* Brillo de la opción activa */
+
+.sidebar__link.active {
+    box-shadow: 0 0 12px rgba(185, 231, 105, 0.18);
+}
+
+/* ========================================
+BRILLO NEÓN DEL CENTRO DE ACTIVIDAD
+======================================== */
+
+/* Brillo exterior del contenedor */
+
+.centro-actividad {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid #C8FF43;
+
+    box-shadow:
+        0 0 5px #C8FF43,
+        0 0 12px rgba(185, 255, 40, 0.9),
+        0 0 25px rgba(120, 255, 0, 0.55),
+        0 0 45px rgba(120, 255, 0, 0.25),
+        inset 0 0 8px rgba(185, 255, 40, 0.35);
+}
+
+/* Brillo de cada opción */
+
+.centro-actividad__item {
+    border: 1px solid rgba(95, 210, 75, 0.9);
+
+    box-shadow:
+        0 0 5px rgba(65, 255, 90, 0.25),
+        0 0 12px rgba(65, 255, 90, 0.12),
+        inset 0 0 10px rgba(65, 255, 90, 0.12);
+
+    transition: all 0.3s ease;
+}
+
+/* Primer efecto hover de las opciones */
+
+.centro-actividad__item:hover {
+    border-color: #D5FF65;
+
+    box-shadow:
+        0 0 8px #B9E769,
+        0 0 18px rgba(185, 255, 40, 0.65),
+        0 0 30px rgba(120, 255, 0, 0.3),
+        inset 0 0 15px rgba(185, 255, 40, 0.2);
+}
+
+/* Segundo efecto hover original de las opciones */
+
+.centro-actividad__item:hover {
+    border-color: #B9E769;
+
+    box-shadow:
+        0 0 7px rgba(185, 231, 105, 0.65),
+        0 0 16px rgba(120, 255, 30, 0.30),
+        inset 0 0 12px rgba(185, 231, 105, 0.16);
+}
+
+/* Brillo del icono de cada opción */
+
+.centro-actividad__icono {
+    border: 1px solid #D5FF65;
+
+    box-shadow:
+        0 0 6px #C8FF43,
+        0 0 14px rgba(185, 255, 40, 0.85),
+        0 0 25px rgba(120, 255, 0, 0.4),
+        inset 0 0 12px rgba(185, 255, 40, 0.3);
+}
+
+/* Brillo adicional del icono */
+
+.centro-actividad__icono {
+    box-shadow:
+        0 0 10px rgba(185, 231, 105, 0.22),
+        inset 0 0 10px rgba(185, 231, 105, 0.12);
+}
+
+/* Efecto visual al interactuar con una opción */
+
+.centro-actividad__item:hover {
+    border-color: #B9E769;
+    box-shadow:
+        0 0 14px rgba(185, 231, 105, 0.22),
+        inset 0 0 14px rgba(185, 231, 105, 0.08);
+    transform: translateY(-2px);
+}
+
+/* ========================================
+EFECTO NEÓN GENERAL DE LOS COMPONENTES
+======================================== */
+
+.inicio__promocional,
+.inicio__tip,
+.proxima-reserva__contenido,
+.cancha-card,
+.accesos-rapidos__secundario {
+    border-color: #C8FF43 !important;
+
+    box-shadow:
+        0 0 5px #C8FF43,
+        0 0 12px rgba(185, 255, 40, 0.9),
+        0 0 25px rgba(120, 255, 0, 0.55),
+        0 0 45px rgba(120, 255, 0, 0.25),
+        inset 0 0 8px rgba(185, 255, 40, 0.35) !important;
+}
+
+/* Neón más intenso al interactuar */
+
+.inicio__promocional:hover,
+.inicio__tip:hover,
+.proxima-reserva__contenido:hover,
+.cancha-card:hover,
+.accesos-rapidos__secundario:hover {
+    border-color: #E5FF8A !important;
+
+    box-shadow:
+        0 0 7px #E5FF8A,
+        0 0 16px rgba(185, 255, 40, 1),
+        0 0 32px rgba(120, 255, 0, 0.75),
+        0 0 50px rgba(120, 255, 0, 0.4),
+        inset 0 0 12px rgba(185, 255, 40, 0.45) !important;
+}

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { UserRound, ArrowRight, Lightbulb } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import './inicio.css';
+import './inicio/inicio.css';
 
 import Sidebar from '../../components/jugador/Sidebar';
 import BottomNav from '../../components/jugador/BottomNav';
