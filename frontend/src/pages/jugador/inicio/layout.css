@@ -1,0 +1,219 @@
+/* ==================================================
+ESTRUCTURA GENERAL DE LA PANTALLA
+================================================== */
+
+.inicio-layout {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 275px minmax(0, 1fr);
+    background:
+        radial-gradient(ellipse at 70% 0%, rgba(38, 115, 77, 0.22), transparent 45%),
+        var(--color-bg-dark);
+    color: var(--color-text);
+}
+
+/* ==================================================
+CONTENEDOR PRINCIPAL
+================================================== */
+
+.inicio {
+    min-width: 0;
+    padding: 32px 44px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Mantiene el contenido por encima del fondo */
+.inicio > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* ==================================================
+DISTRIBUCIÓN DEL ENCABEZADO
+================================================== */
+
+.inicio__header {
+    min-height: 175px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    padding-top: 18px;
+}
+
+/* ==================================================
+DISTRIBUCIÓN PRINCIPAL Y COLUMNAS
+================================================== */
+
+.inicio__contenido {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 32px;
+}
+
+.inicio__principal {
+    min-width: 0;
+}
+
+.inicio__lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 107px;
+    align-self: start;
+    margin-top: 0;
+}
+
+/* ==================================================
+DISTRIBUCIÓN DE CANCHAS RECOMENDADAS
+================================================== */
+
+.inicio__recomendadas {
+    margin-top: 36px;
+}
+
+.inicio__grid-canchas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+}
+
+/* ==================================================
+RESPONSIVE - TABLET
+================================================== */
+
+@media (max-width: 1100px) {
+    .inicio-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+    .inicio {
+        padding: 28px;
+    }
+
+    .inicio__contenido {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .inicio__lateral {
+        padding-top: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .inicio__grid-canchas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ==================================================
+RESPONSIVE - MÓVIL
+================================================== */
+
+@media (max-width: 700px) {
+    .inicio-layout {
+        display: block;
+        min-height: 100vh;
+        padding-bottom: 88px;
+    }
+
+    .inicio {
+        padding: 24px 18px;
+    }
+
+    .inicio__header {
+        min-height: 190px;
+        padding-top: 10px;
+    }
+
+    .inicio__contenido {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+    }
+
+    .inicio__lateral {
+        display: flex;
+        flex-direction: column;
+        padding-top: 0;
+    }
+
+    .inicio__recomendadas {
+        margin-top: 32px;
+    }
+
+    .inicio__grid-canchas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
+
+/* ==================================================
+RESPONSIVE - PANTALLAS PEQUEÑAS
+================================================== */
+
+@media (max-width: 380px) {
+    .inicio {
+        padding-inline: 14px;
+    }
+
+    .inicio__grid-canchas {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==================================================
+AJUSTES FINALES DE DISTRIBUCIÓN
+Sobrescrituras originales del archivo
+================================================== */
+
+.inicio__lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.inicio__contenido {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.95fr) minmax(260px, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.inicio__principal {
+    min-width: 0;
+}
+
+.inicio__recomendadas {
+    margin-top: 70px;
+}
+
+.inicio__titulo-seccion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+/* ========================================
+CONTENEDOR Y CAPA DEL FONDO DE INICIO
+======================================== */
+
+.inicio {
+    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
+    background-color: #0B1712;
+}
+/* ========================================
+COLUMNA DE LA TARJETA PROMOCIONAL Y TIP
+======================================== */
+
+.inicio__columna-promocional {
+    display: flex;
+    flex-direction: column;
+    gap: 150px;
+    min-width: 0;
+    transform: translateX(12px);
+}

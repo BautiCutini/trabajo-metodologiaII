@@ -1,0 +1,163 @@
+/* ========================================
+SIDEBAR - ESTRUCTURA DE NAVEGACIÓN DESKTOP
+======================================== */
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: 28px 18px;
+    background-color: #001b10;
+    border-right: 1px solid var(--color-border-subtle);
+    z-index: 10;
+}
+
+/* Logo de la navegación */
+
+.sidebar__logo {
+    margin-bottom: 48px;
+    padding: 0 12px;
+}
+
+/* Imagen del logo */
+
+.sidebar__logo img {
+    width: 230px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+/* Contenedor de las opciones del menú */
+
+.sidebar__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding-bottom: 28px;
+    border-bottom: 2px solid #B9E769;
+    width: 85%;
+    align-self: center;
+}
+
+/* Enlaces del menú lateral */
+
+.sidebar__link {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    padding: 20px 12px;
+    border-radius: 12px;
+    background: transparent;
+    text-align: left;
+    transition: all var(--transition-normal);
+}
+
+/* Opción seleccionada */
+
+.sidebar__link.active {
+    background: #B9E769;
+    border: 1px solid #B9E769;
+}
+
+/* Icono de la opción seleccionada */
+
+.sidebar__link.active .sidebar__icono {
+    color: #0B1712;
+}
+
+/* Iconos del menú */
+
+.sidebar__icono {
+    color: #B9E769;
+    stroke: currentColor;
+}
+
+/* Distribución general del sidebar */
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    position: relative;
+}
+
+/* Contenedor inferior del sidebar */
+
+.sidebar__inferior {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+
+    background: rgba(8, 45, 25, 0.35);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+
+    border: 1px solid rgba(185, 231, 105, 0.2);
+    border-radius: 20px;
+}
+
+/* Sidebar ocupando toda la altura del contenido */
+
+.sidebar {
+    height: auto;
+    min-height: 100vh;
+    align-self: stretch;
+}
+
+/* ========================================
+NAVEGACIÓN INFERIOR - MÓVIL
+======================================== */
+
+/* Oculta la navegación inferior en escritorio */
+
+.bottom-nav {
+    display: none;
+}
+
+/* Muestra la navegación inferior en dispositivos móviles */
+
+@media (max-width: 700px) {
+    .bottom-nav {
+        position: fixed;
+        z-index: var(--z-sticky);
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        padding: 12px 8px calc(12px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--color-border-subtle);
+        background: rgba(11, 23, 18, 0.95);
+        backdrop-filter: blur(16px);
+    }
+
+    .bottom-nav__link {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        color: var(--color-text-muted);
+        transition: color var(--transition-fast);
+    }
+
+    .bottom-nav__icono {
+        font-size: 1.4rem;
+        line-height: 1;
+    }
+
+    .bottom-nav__link.active {
+        color: var(--color-secondary);
+    }
+
+    .bottom-nav__nombre {
+        font-weight: var(--font-medium);
+    }
+}

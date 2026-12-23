@@ -1,0 +1,489 @@
+/* ========================================
+ENCABEZADO - TÍTULO PRINCIPAL
+======================================== */
+
+.inicio__header h1 {
+    font-size: clamp(2rem, 3vw, 3rem);
+    font-weight: var(--font-bold);
+    line-height: 1.2;
+}
+
+.inicio__header p {
+    margin-top: 8px;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xl);
+}
+
+
+/* ========================================
+TÍTULOS DE SECCIONES RECOMENDADAS
+======================================== */
+
+.inicio__recomendadas h2,
+.inicio__seccion-titulo {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-bold);
+    margin-bottom: 18px;
+}
+
+
+/* ========================================
+TEXTO DEL ACCESO RÁPIDO PRINCIPAL
+======================================== */
+
+.accesos-rapidos__principal {
+    min-height: 88px;
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-radius: var(--radius-card);
+    background: var(--color-secondary);
+    color: var(--color-primary);
+    font-size: 1.35rem;
+    font-weight: var(--font-bold);
+    box-shadow: var(--glow-lime);
+    transition: transform var(--transition-fast),
+                box-shadow var(--transition-normal);
+    height: 88px;
+    min-height: 88px;
+    align-self: center;
+}
+
+/* Icono del acceso rápido */
+
+.accesos-rapidos__icono {
+    font-size: 2rem;
+    line-height: 1;
+}
+
+/* Flecha del acceso rápido */
+
+.accesos-rapidos__flecha {
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+/* Textos de los accesos rápidos secundarios */
+
+.accesos-rapidos__secundario {
+    width: 125px;
+    min-width: 125px;
+    min-height: 115px;
+    height: 115px;
+    align-self: center;
+    padding: 10px 8px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    text-align: center;
+    border: 1px solid rgba(185, 231, 105, 0.4);
+    border-radius: 16px;
+    background: rgba(0, 30, 19, 0.78);
+    color: #FFFFFF;
+
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.25;
+
+    transition: all var(--transition-normal);
+}
+
+/* Color del icono de los accesos secundarios */
+
+.accesos-rapidos__secundario .accesos-rapidos__icono {
+    color: #B9E769;
+}
+
+
+/* ========================================
+PRÓXIMA RESERVA - TÍTULO Y ENLACE
+======================================== */
+
+.proxima-reserva__encabezado h2 {
+    font-size: var(--font-size-xl);
+    color: #FFFFFF;
+    margin: 0;
+}
+
+.proxima-reserva__ver-todas {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #B9E769;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.proxima-reserva__ver-todas:hover {
+    color: #D0FF7A;
+}
+
+/* Nombre de la cancha de la próxima reserva */
+
+.proxima-reserva__datos h3 {
+    color: #FFFFFF;
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Descripción de la próxima reserva */
+
+.proxima-reserva__datos > p {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+/* Fecha, horario y detalles de la reserva */
+
+.proxima-reserva__detalle {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 3px;
+    color: #D4DED7;
+    font-size: 0.85rem;
+}
+
+/* Estado de la reserva */
+
+.proxima-reserva__estado {
+    flex-shrink: 0;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: rgba(185, 231, 105, 0.15);
+    color: #B9E769;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+
+/* ========================================
+TEXTOS DE LAS TARJETAS DE CANCHAS
+======================================== */
+
+/* Nombre de la cancha */
+
+.cancha-card__contenido h3 {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-bold);
+}
+
+/* Ubicación de la cancha */
+
+.cancha-card__ubicacion {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 6px;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+/* Precio de la cancha */
+
+.cancha-card__precio {
+    color: var(--color-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-bold);
+}
+
+/* Texto del botón de la cancha */
+
+.cancha-card__boton {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    border-radius: var(--radius-button);
+    background: var(--color-secondary);
+    color: var(--color-primary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-bold);
+    transition: box-shadow var(--transition-normal);
+}
+
+
+/* ========================================
+ACTIVIDAD RECIENTE - ENCABEZADO
+======================================== */
+
+.actividad-reciente__encabezado h2 {
+    margin: 0;
+    color: #FFFFFF;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-bold);
+}
+
+/* Título de cada actividad */
+
+.actividad-reciente__datos h3 {
+    color: #FFFFFF;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-semibold);
+}
+
+/* Descripción de cada actividad */
+
+.actividad-reciente__datos p {
+    margin-top: 4px;
+    color: #D0DDD4;
+    font-size: var(--font-size-xs);
+    line-height: 1.4;
+}
+
+/* Fecha de cada actividad */
+
+.actividad-reciente__fecha {
+    display: block;
+    margin-top: 5px;
+    color: #91A99A;
+    font-size: var(--font-size-xs);
+}
+
+
+/* ========================================
+NAVEGACIÓN INFERIOR - TEXTOS MÓVILES
+======================================== */
+
+/* Nombre de cada sección */
+
+.bottom-nav__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    transition: color var(--transition-fast);
+}
+
+/* Nombre de la sección activa */
+
+.bottom-nav__link.active {
+    color: var(--color-secondary);
+}
+
+.bottom-nav__nombre {
+    font-weight: var(--font-medium);
+}
+
+
+/* ========================================
+SIDEBAR - NOMBRE Y LOGO
+======================================== */
+
+/* Nombre de la aplicación */
+
+.sidebar__logo h2 {
+    color: var(--color-text);
+    font-size: 1.7rem;
+    font-weight: 700;
+}
+
+/* Texto destacado del logo */
+
+.sidebar__logo span {
+    color: var(--color-secondary);
+    margin-left: 5px;
+}
+
+/* Textos de las opciones del menú */
+
+.sidebar__link {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    padding: 20px 12px;
+    border-radius: 12px;
+    color: #F2F7F3;
+    background: transparent;
+    font-size: 0.95rem;
+    font-weight: 900;
+    text-align: left;
+    transition: all var(--transition-normal);
+}
+
+/* Texto de las opciones al pasar el cursor */
+
+.sidebar__link:hover {
+    color: var(--color-secondary);
+    background: var(--color-hover);
+}
+
+/* Texto de la opción activa */
+
+.sidebar__link.active {
+    background: #B9E769;
+    color: #0B1712;
+    font-weight: 700;
+    border: 1px solid #B9E769;
+    box-shadow: 0 0 12px rgba(185, 231, 105, 0.18);
+}
+
+
+/* ========================================
+CORRECCIÓN DE CONTRASTE DE LOS TEXTOS
+======================================== */
+
+.inicio__header h1,
+.inicio__recomendadas h2,
+.inicio__seccion-titulo,
+.proxima-reserva__encabezado h2,
+.proxima-reserva__datos h3,
+.actividad-reciente__encabezado h2,
+.actividad-reciente__datos h3,
+.cancha-card__contenido h3 {
+    color: var(--color-text);
+}
+
+.proxima-reserva__datos > p,
+.actividad-reciente__datos p,
+.cancha-card__ubicacion {
+    color: var(--color-text-muted);
+}
+
+
+/* ========================================
+CENTRO DE ACTIVIDAD - TÍTULOS Y DESCRIPCIONES
+======================================== */
+
+/* Título principal del centro de actividad */
+
+.centro-actividad__encabezado h2 {
+    margin: 0;
+    color: #FFFFFF;
+    font-size: clamp(18px, 1.5vw, 23px);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+/* Descripción del centro de actividad */
+
+.centro-actividad__encabezado p {
+    margin: 6px 0 0;
+    color: #D0DDD4;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* Textos de cada opción */
+
+.centro-actividad__datos {
+    flex: 1;
+    min-width: 0;
+}
+
+.centro-actividad__datos h3 {
+    margin: 0;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.centro-actividad__datos p {
+    margin: 5px 0 0;
+    color: #D0DDD4;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+/* Flecha de cada opción */
+
+.centro-actividad__flecha {
+    flex-shrink: 0;
+    color: #FFFFFF;
+}
+
+
+/* ========================================
+TARJETA PROMOCIONAL - TÍTULO Y DESCRIPCIÓN
+======================================== */
+
+/* Contenedor del texto promocional */
+
+.inicio__promo-texto {
+    position: relative;
+    z-index: 1;
+    width: 65%;
+    max-width: 260px;
+}
+
+/* Título de la promoción */
+
+.inicio__promo-texto h2 {
+    margin: 0 0 22px;
+    color: #FFFFFF;
+    font-size: clamp(25px, 2.2vw, 32px);
+    line-height: 1.1;
+    font-weight: 800;
+}
+
+/* Palabra destacada del título promocional */
+
+.inicio__promo-texto h2 span {
+    color: #B9E769;
+    font-style: italic;
+}
+
+/* Descripción de la promoción */
+
+.inicio__promo-texto p {
+    margin: 0;
+    color: #D0DDD4;
+    font-size: clamp(12px, 1vw, 15px);
+    line-height: 1.4;
+    margin-top: 20px;
+    max-width: 65%;
+}
+
+
+/* ========================================
+TIP DE PICADO - TÍTULO Y DESCRIPCIÓN
+======================================== */
+
+/* Contenedor del título del tip */
+
+.inicio__tip-titulo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    color: #B9E769;
+    position: relative;
+    top: -5px;
+}
+
+/* Título principal del tip */
+
+.inicio__tip-titulo h3 {
+    color: #FFFFFF;
+    font-size: clamp(24px, 2vw, 30px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 0;
+}
+
+/* Descripción del tip */
+
+.inicio__tip p {
+    position: relative;
+    z-index: 1;
+    width: 45%;
+    max-width: 260px;
+    margin: 18px 0 0 5px;
+
+    color: #E0E9E2;
+    font-size: 15px;
+    line-height: 1.5;
+}

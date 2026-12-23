@@ -1,0 +1,17 @@
+/* Estructura y distribución general */
+@import './layout.css';
+
+/* Imágenes y fondos */
+@import './imagenes.css';
+
+/* Textos y tipografías */
+@import './textos.css';
+
+/* Componentes de la página */
+@import './componentes.css';
+
+/* Navegación y menú */
+@import './navegacion.css';
+
+/* Efectos, transiciones y animaciones */
+@import './efectos.css';

@@ -1,0 +1,466 @@
+/* ========================================
+ACCESOS RÁPIDOS
+======================================== */
+
+.accesos-rapidos {
+    display: grid;
+    grid-template-columns: minmax(280px, 1.5fr) auto;
+    column-gap: 28px;
+    row-gap: 14px;
+    margin-bottom: 36px;
+    align-items: stretch;
+    max-width: 1100px;
+}
+
+.accesos-rapidos__grupo {
+    display: flex;
+    align-items: stretch;
+    gap: 15px;
+    transform: translateX(25px);
+}
+
+@media (max-width: 700px) {
+    .accesos-rapidos {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 28px;
+    }
+
+    .accesos-rapidos__grupo {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    }
+}
+
+
+/* ========================================
+PRÓXIMA RESERVA
+======================================== */
+
+.proxima-reserva {
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    width: 100%;
+    max-width: 640px;
+}
+
+.proxima-reserva__contenido {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 98px;
+    padding: 10px 16px 10px 12px;
+
+    border: 1px solid rgba(185, 231, 105, 0.35);
+    border-left: 2px solid #B9E769;
+    border-radius: 18px;
+
+    background: rgba(0, 25, 18, 0.78);
+    box-shadow: 0 0 12px rgba(185, 231, 105, 0.10);
+
+    text-decoration: none;
+}
+
+.proxima-reserva__imagen {
+    width: 110px;
+    height: 80px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 13px;
+}
+
+.proxima-reserva__datos {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.proxima-reserva__detalle {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 3px;
+}
+
+.proxima-reserva__detalle span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.proxima-reserva__detalle svg {
+    flex-shrink: 0;
+}
+
+.proxima-reserva__estado {
+    flex-shrink: 0;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: rgba(185, 231, 105, 0.15);
+}
+
+.proxima-reserva__flecha {
+    flex-shrink: 0;
+}
+
+@media (max-width: 700px) {
+    .proxima-reserva__contenido {
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .proxima-reserva__imagen {
+        width: 90px;
+        height: 75px;
+    }
+
+    .proxima-reserva__estado {
+        display: none;
+    }
+
+    .proxima-reserva__flecha {
+        width: 18px;
+    }
+}
+
+
+/* ========================================
+TARJETAS DE CANCHAS
+======================================== */
+
+.cancha-card {
+    overflow: hidden;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-card);
+    background: var(--color-surface-glass);
+}
+
+.cancha-card__imagen-contenedor {
+    position: relative;
+    height: 115px;
+    overflow: hidden;
+}
+
+.cancha-card__imagen {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cancha-card__tipo {
+    position: absolute;
+    left: 12px;
+    bottom: 10px;
+    padding: 6px 10px;
+    border-radius: var(--radius-full);
+    background: var(--color-secondary);
+    color: var(--color-primary);
+}
+
+.cancha-card__contenido {
+    padding: 18px;
+}
+
+.cancha-card__pie {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.cancha-card__boton {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    border-radius: var(--radius-button);
+    background: var(--color-secondary);
+    color: var(--color-primary);
+}
+
+
+/* ========================================
+ACTIVIDAD RECIENTE
+======================================== */
+
+.actividad-reciente {
+    padding: 20px;
+    border: 1px solid rgba(38, 115, 77, 0.65);
+    border-radius: 20px;
+    background: rgba(20, 55, 42, 0.94);
+    backdrop-filter: blur(12px);
+    transform: translateX(30px);
+}
+
+.actividad-reciente__encabezado {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 0;
+    border-bottom: 1px solid rgba(38, 115, 77, 0.55);
+}
+
+.actividad-reciente__lista {
+    display: flex;
+    flex-direction: column;
+}
+
+.actividad-reciente__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 68px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(38, 115, 77, 0.5);
+}
+
+.actividad-reciente__item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.actividad-reciente__icono {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+}
+
+.actividad-reciente__icono--confirmada,
+.actividad-reciente__icono--realizada {
+    background: rgba(185, 231, 105, 0.13);
+}
+
+.actividad-reciente__icono--cancelada {
+    background: rgba(220, 69, 69, 0.12);
+}
+
+.actividad-reciente__datos {
+    flex: 1;
+    min-width: 0;
+}
+
+.actividad-reciente__flecha {
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+CENTRO DE ACTIVIDAD
+======================================== */
+
+.centro-actividad {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    border: 1px solid rgba(185, 231, 105, 0.65);
+    border-radius: 22px;
+    min-height: 600px;
+    height: 610px;
+}
+
+.centro-actividad__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.centro-actividad__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 76px;
+    padding: 12px;
+    box-sizing: border-box;
+
+    border: 1px solid rgba(38, 115, 77, 0.85);
+    border-radius: 17px;
+
+    background: linear-gradient(
+        110deg,
+        rgba(0, 48, 27, 0.88),
+        rgba(0, 25, 17, 0.96)
+    );
+}
+
+.centro-actividad__icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+
+    border: 1px solid #B9E769;
+    border-radius: 14px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(38, 115, 77, 0.75),
+        rgba(0, 35, 20, 0.95)
+    );
+}
+
+.centro-actividad__datos {
+    flex: 1;
+    min-width: 0;
+}
+
+.centro-actividad__flecha {
+    flex-shrink: 0;
+}
+
+.centro-actividad__encabezado {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 18px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(185, 231, 105, 0.35);
+}
+
+.centro-actividad__icono-principal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-right: 1px solid rgba(185, 231, 105, 0.5);
+    padding-right: 12px;
+}
+
+@media (max-width: 1200px) {
+    .centro-actividad {
+        transform: none;
+    }
+}
+
+@media (max-width: 700px) {
+    .centro-actividad {
+        padding: 16px;
+        border-radius: 18px;
+    }
+
+    .centro-actividad__encabezado {
+        gap: 12px;
+    }
+
+    .centro-actividad__item {
+        min-height: 78px;
+        padding: 10px;
+    }
+
+    .centro-actividad__icono {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+
+/* ========================================
+TARJETA PROMOCIONAL
+======================================== */
+
+.inicio__promocional {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    min-height: 227px;
+    height: 227px;
+    margin-top: 110px;
+    margin-left: 0px;
+    padding: 22px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border: 1px solid rgba(38, 115, 77, 0.65);
+    border-radius: 20px;
+    background-color: #00150D;
+}
+
+@media (max-width: 1100px) {
+    .inicio__promocional {
+        margin-left: 0;
+        margin-top: 30px;
+        min-height: 170px;
+    }
+}
+
+@media (max-width: 600px) {
+    .inicio__promocional {
+        max-width: 100%;
+        min-height: 160px;
+        padding: 16px;
+    }
+}
+
+
+/* ========================================
+TIP DE PICADO
+======================================== */
+
+.inicio__tip {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    min-height: 227px;
+    height: 227px;
+    box-sizing: border-box;
+    padding: 22px 16px;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    border: 1px solid rgba(38, 115, 77, 0.7);
+    border-radius: 17px;
+}
+
+/* ========================================
+FOTO DE PERFIL DEL USUARIO
+======================================== */
+
+/* Contenedor circular de la foto de perfil */
+
+.inicio__perfil {
+    width: 52px;
+    height: 52px;
+    border: 1px solid var(--color-secondary);
+    border-radius: var(--radius-full);
+    color: var(--color-secondary);
+    background: var(--color-surface-glass);
+    font-size: 1.5rem;
+    transform: translateY(-20px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+/* Imagen dentro del contenedor */
+
+.inicio__perfil img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
