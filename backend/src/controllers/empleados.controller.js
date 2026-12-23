@@ -38,7 +38,6 @@ async function listar(req, res) {
             where.estado = estado;
         }
 
-       
         if (req.query.nombre) {
             const texto = String(req.query.nombre).trim();
             if (texto) {
@@ -89,7 +88,7 @@ async function crear(req, res) {
             return res.status(409).json({ error: 'Ya existe una cuenta con ese email' });
         }
 
-   
+
         const empleado = await Usuario.create({
             nombre: nombre.trim(),
             apellido: apellido.trim(),
@@ -120,7 +119,7 @@ async function actualizar(req, res) {
             return res.status(400).json({ error: 'El id debe ser numérico' });
         }
 
-       
+
         const empleado = await Usuario.findOne({ where: dondeEmpleado(req, { id }) });
         if (!empleado) {
             return res.status(404).json({ error: 'Empleado no encontrado' });
@@ -136,7 +135,7 @@ async function actualizar(req, res) {
             return res.status(400).json({ error: 'No se enviaron campos para actualizar' });
         }
 
-       
+
         if (cambios.estado !== undefined) {
             if (req.usuario.rol !== 'ADMIN_COMPLEJO') {
                 return res.status(403).json({ error: 'No tenés permiso para dar de baja o reactivar empleados' });
